@@ -43,6 +43,7 @@ async function send() {
     if (res.ok && data.ok) {
       msgEl.className = 'auth-error report-ok';
       msgEl.textContent = t('report.thanks');
+      window.zzStatFlag?.('report');   // 🐞 Abzeichen "Helfer"
       titleEl.value = ''; descEl.value = '';
       setTimeout(close, 1800);
       return;

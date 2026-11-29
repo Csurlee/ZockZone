@@ -155,7 +155,7 @@
 <meta name="twitter:description" content="100 kostenlose Mini-Games direkt im Browser spielen. Kein Download nötig!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261129b">
+<link rel="stylesheet" href="css/style.css?v=20261129c">
 </head>
 <body>
 
@@ -165,7 +165,7 @@
     🔍 <input id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Spiele suchen…">
   </div>
   <button class="account-btn ranking-btn" onclick="zzOpenRanking()" data-i18n="header.ranking">🏆 Rangliste</button>
-  <button class="account-btn badge-header-btn" onclick="zzOpenBadges()" title="Abzeichen">🏅 <span id="badgeHeaderCount">0/13</span></button>
+  <button class="account-btn badge-header-btn" onclick="zzOpenBadges()" title="Abzeichen">🏅 <span id="badgeHeaderCount">0/100</span></button>
   <button class="account-btn online-header-btn" onclick="zzOpenOnline()">🎮 Online</button>
   <button class="account-btn report-header-btn" onclick="zzOpenReport()" data-i18n="report.btn">🐞 Problem melden</button>
   <div class="auth-btn-group">
@@ -257,7 +257,7 @@
 
 <!-- 🏅 ABZEICHEN OVERLAY -->
 <div class="auth-overlay" id="badgesOverlay">
-  <div class="auth-box profile-box" style="position:relative;">
+  <div class="auth-box profile-box badges-box" style="position:relative;">
     <button class="icon-btn auth-close" onclick="zzCloseBadges()">✕</button>
     <h2 class="profile-title">🏅 <span id="badgesTitle">Abzeichen</span> <span id="badgesAllCount" class="po-count"></span></h2>
     <div class="po-badges" id="badgesAll"></div>
@@ -633,11 +633,11 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script type="module" src="js/i18n.js?v=20261122o"></script>
 <script type="module" src="js/consent.js?v=20260906p"></script>
-<script type="module" src="js/auth.js?v=20261129b"></script>
-<script type="module" src="js/core.js?v=20261129b"></script>
+<script type="module" src="js/auth.js?v=20261129c"></script>
+<script type="module" src="js/core.js?v=20261129c"></script>
 <script type="module" src="js/chat.js?v=20261123j"></script>
 <script type="module" src="js/online.js?v=20261123j"></script>
 <script type="module" src="js/music.js?v=20261122r"></script>
-<script type="module" src="js/report.js?v=20261122o"></script>
+<script type="module" src="js/report.js?v=20261129c"></script>
 </body>
 </html>

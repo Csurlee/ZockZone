@@ -1023,3 +1023,8 @@
 .zz-badge-toast{background:linear-gradient(135deg,#7c3aed,#ca8a04); color:#fff; border-color:#facc15; bottom:80px;}
 
 .badge-header-btn{border-color:rgba(250,204,21,0.35); color:#facc15; white-space:nowrap;}
+.badges-box{max-width:min(680px, 94vw) !important; width:100%;}
+.po-badge-mini{display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:24px;}
+.po-badge-mini > span{cursor:default;}
+.po-all-btn{margin-left:auto; background:rgba(250,204,21,0.15); border:1px solid rgba(250,204,21,0.5); color:#facc15; border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer;}
+.po-all-btn:hover{background:#ca8a04; color:#fff;}

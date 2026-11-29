@@ -131,15 +131,29 @@ function renderBadges(extra, elId = 'poBadges', countId = 'poBadgeCount'){
   const el = document.getElementById(elId);
   if(!el || !window.zzBadges) return;
   const list = window.zzBadges(extra);
-  document.getElementById(countId).textContent = `${list.filter(b => b.done).length}/${list.length}`;
-  el.innerHTML = list.map(b => {
-    const prog = b.done ? '✓' : (b.known ? `${Math.min(b.have, b.need)}/${b.need}` : '…');
+  const done = list.filter(b => b.done);
+  document.getElementById(countId).textContent = `${done.length}/${list.length}`;
+  const tile = b => {
+    const prog = b.done ? '✓' : (b.known ? `${Math.min(b.have, b.need)}/${b.need}` : '🔑');
     return `<div class="po-badge${b.done ? ' done' : ''}" title="${escapeHtml(b.desc)}">
       <div class="po-badge-icon">${b.done ? b.icon : '🔒'}</div>
       <div class="po-badge-name">${escapeHtml(b.name)}</div>
       <div class="po-badge-desc">${escapeHtml(b.desc)}</div>
       <div class="po-badge-prog">${prog}</div></div>`;
-  }).join('');
+  };
+  if(elId === 'poBadges'){
+    // Im Profil: nur die freigeschalteten als kleine Icons + Knopf für alle
+    el.className = 'po-badge-mini';
+    el.innerHTML = (done.length ? done.map(b => `<span title="${escapeHtml(b.name + ' – ' + b.desc)}">${b.icon}</span>`).join('') : `<span class="po-empty">${LL('Noch keine – spiel los!', 'None yet – start playing!')}</span>`)
+      + `<button class="po-all-btn" onclick="zzCloseProfile(); zzOpenBadges();">${LL('Alle ansehen', 'See all')} →</button>`;
+    return;
+  }
+  // Im Abzeichen-Fenster: alle, nach Gruppen sortiert
+  const groups = [];
+  for(const b of list){ let g = groups.find(x => x.name === b.group); if(!g) groups.push(g = { name: b.group, items: [] }); g.items.push(b); }
+  el.className = '';
+  el.innerHTML = groups.map(g => `<h3 class="po-head">${escapeHtml(g.name)} <span class="po-count">${g.items.filter(b => b.done).length}/${g.items.length}</span></h3>
+    <div class="po-badges">${g.items.map(tile).join('')}</div>`).join('');
 }
 
 // Meine Rekorde + mein Platz in jeder Rangliste (wird für Profil und Abzeichen gebraucht)
@@ -154,7 +168,7 @@ async function loadMyRecords(user){
     supabase.from('highscores').select('user_id', { count: 'exact', head: true }).eq('game_id', r.game_id).gt('score', r.score)
       .then(({ count }) => (count ?? 0) + 1).catch(() => null)
   ));
-  const extra = { records: list.length, top3: ranks.filter(n => n && n <= 3).length, first: ranks.filter(n => n === 1).length };
+  const extra = { records: list.length, top10: ranks.filter(n => n && n <= 10).length, top3: ranks.filter(n => n && n <= 3).length, first: ranks.filter(n => n === 1).length, member: 1 };
   return { list, ranks, extra };
 }
 
@@ -163,7 +177,8 @@ window.zzOpenBadges = async () => {
   document.getElementById('badgesOverlay').classList.add('open');
   document.getElementById('badgesTitle').textContent = LL('Abzeichen', 'Badges');
   const hint = document.getElementById('badgesHint');
-  hint.textContent = currentUser ? '' : LL('🔑 Log dich ein, dann werden deine Abzeichen im Konto gespeichert und die Ranglisten-Abzeichen 🏆🥉👑 freigeschaltet.', '🔑 Log in to save your badges in your account and unlock the leaderboard badges 🏆🥉👑.');
+  hint.textContent = currentUser ? LL('Tipp: Fahr mit der Maus über ein Abzeichen (oder tipp drauf), um zu sehen, wie man es bekommt.', 'Tip: hover over (or tap) a badge to see how to get it.')
+    : LL('🔑 Log dich ein, dann werden deine Abzeichen im Konto gespeichert und die Ranglisten-Abzeichen 🏆🔟🥉👑 freigeschaltet.', '🔑 Log in to save your badges in your account and unlock the leaderboard badges 🏆🔟🥉👑.');
   renderBadges(undefined, 'badgesAll', 'badgesAllCount');
   if(!currentUser) return;
   const user = currentUser;
