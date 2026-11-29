@@ -25,7 +25,7 @@ let presenceInt  = null;
 let friendsInviteSub = null;
 
 const $  = id => document.getElementById(id);
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const avatarOf = av => AVATAR_MAP[av] || '👤';
 function genCode() {
   const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -160,7 +160,7 @@ async function loadFriends() {
         return `<div class="friend-item">
           <span class="friend-status-dot ${online?'online':'offline'}"></span>
           ${avatarOf(p.avatar)} <span class="friend-name">${esc(p.display_name||'?')}</span>
-          ${online ? `<button class="friend-btn invite" onclick="zzInviteFriend('${fid}','${esc(p.display_name||'?')}')">${t('online.friends.invite')}</button>` : `<span class="friend-offline-label">${t('online.friends.offline')}</span>`}
+          ${online ? `<button class="friend-btn invite" data-name="${esc(p.display_name||'?')}" onclick="zzInviteFriend('${fid}',this.dataset.name)">${t('online.friends.invite')}</button>` : `<span class="friend-offline-label">${t('online.friends.offline')}</span>`}
           <button class="friend-btn remove" onclick="zzRemoveFriend('${f.id}')" title="${t('online.friends.remove.title')}">🗑</button>
         </div>`;
       }).join('');
@@ -300,7 +300,9 @@ function listenForInvites() {
 
 function showInviteToast(payload) {
   const name = esc(payload.from_name || 'Jemand');
-  const code = payload.room_code || '';
+  // Raumcode streng prüfen: Einladungen kann jeder schicken, also nur echte Codes (6 Zeichen) annehmen
+  const code = String(payload.room_code || '');
+  if(!/^[A-Z0-9]{6}$/.test(code)) return;
   let el = $('_inviteToast');
   if(!el) {
     el = document.createElement('div');

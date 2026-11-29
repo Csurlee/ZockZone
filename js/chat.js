@@ -125,7 +125,7 @@ const isMod = () => currentRole === 'moderator' || currentRole === 'admin';
 
 // ===== UI =====
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const avatarOf = av => AVATAR_MAP[av] || '👤';
 
 function timeAgo(iso){
@@ -178,7 +178,8 @@ function appendMsg(msg){
   const modBtns = (isMod() && !isOwn && !isBot)
     ? `<div class="chat-mod-btns">
         <button class="chat-mod-btn" title="${t('chat.mod.mute.title')}"
-                onclick="zzChatMuteUser('${msg.user_id}','${esc(msg.username)}',this)">🔇</button>
+                data-name="${esc(msg.username)}"
+                onclick="zzChatMuteUser('${msg.user_id}',this.dataset.name,this)">🔇</button>
         <button class="chat-mod-btn chat-del-btn" title="${t('chat.mod.del.title')}"
                 onclick="zzChatDeleteMsg('${msg.id}',this)">🗑</button>
        </div>`
