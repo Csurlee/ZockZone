@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 const W = 360, H = 360, TW = 46, NLAPS = 3;
 
@@ -154,7 +155,7 @@ export function build() {
       }
 
       // Physics
-      const maxSpd = car.isPlayer ? 3.8 : 3.4 + car.skill * 0.5;
+      const maxSpd = car.isPlayer ? 3.8 : D(3.0, 3.4, 3.7) + car.skill * 0.5;   // 🎚️ Wie schnell sind die Gegner?
       car.spd += (accel > 0 ? accel * 0.18 : accel * 0.12) * dt;
       car.spd = Math.max(-1.2, Math.min(maxSpd, car.spd));
       car.spd *= Math.pow(0.988, dt);

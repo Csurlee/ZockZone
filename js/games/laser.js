@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,7 +8,7 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🔦 LASER-SPIEGEL – klick auf die Spiegel, um sie zu drehen. Lenk den Laser in den Kristall!
 // Jedes Level wird vom Computer erfunden: Er baut zuerst einen Laserweg und verdreht dann die Spiegel.
 // ---------- 🛠️ LUKI-ECKE ----------
-const GROESSE = 7;     // 7 × 7 Felder
+const GROESSE = D(6, 7, 8);     // 7 × 7 Felder
 // ------------------------------------
 const S = 350, C = S / GROESSE;
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];   // rechts, runter, links, hoch

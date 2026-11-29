@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -21,6 +22,7 @@ const CATS = [
   { id: 'five',   name: 'Fünf Gleiche',  f: d => maxCount(d) === 5 ? 50 : 0 },
   { id: 'chance', name: 'Chance',      f: d => sum(d) },
 ];
+const MAXW = D(4, 3, 2);   // 🎚️ So oft darfst du pro Runde würfeln
 const sum = a => a.reduce((x, y) => x + y, 0);
 const counts = d => { const c = Array(7).fill(0); d.forEach(x => c[x]++); return c; };
 const maxCount = d => Math.max(...counts(d));
@@ -36,7 +38,7 @@ export function build(){
   const table = document.createElement('div');
   table.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; width:100%; max-width:420px;';
   wrap.append(diceRow, rollBtn, table);
-  playerBody.append(scoreEl, wrap, mkHint(L('Würfeln, Würfel antippen zum Behalten (grün), nochmal würfeln. Nach höchstens 3 Würfen ein Feld in der Tabelle wählen. Bonus: 35 Punkte, wenn Einser bis Sechser zusammen 63+ ergeben!', 'Roll, tap dice to keep them (green), roll again. After at most 3 rolls pick a box in the table. Bonus: 35 points if Ones to Sixes add up to 63+!')));
+  playerBody.append(scoreEl, wrap, mkHint(L(`Würfeln, Würfel antippen zum Behalten (grün), nochmal würfeln. Nach höchstens ${MAXW} Würfen ein Feld in der Tabelle wählen. Bonus: 35 Punkte, wenn Einser bis Sechser zusammen 63+ ergeben!`, `Roll, tap dice to keep them (green), roll again. After at most ${MAXW} rolls pick a box in the table. Bonus: 35 points if Ones to Sixes add up to 63+!`)));
   addLeaderboardUI('fivedice', 'Fünf Würfel');
   const over = overMsg(wrap, '', start);
   let dice, held, rolls, used, best = 0, rolling = false;
@@ -45,7 +47,7 @@ export function build(){
   function upper(){ return ['ones','twos','threes','fours','fives','sixes'].reduce((a, k) => a + (used[k] ?? 0), 0); }
   function total(){ const u = upper(); return sum(Object.values(used)) + (u >= 63 ? 35 : 0); }
   function roll(){
-    if(rolls >= 3 || rolling) return;
+    if(rolls >= MAXW || rolling) return;
     rolling = true; rolls++; sfx.dice?.();
     let n = 0;
     const anim = setInterval(() => {
@@ -80,8 +82,8 @@ export function build(){
   function render(){
     diceRow.innerHTML = '';
     dice.forEach((v, i) => diceRow.appendChild(dieEl(v, held[i], i)));
-    rollBtn.textContent = rolls >= 3 ? 'Wähl ein Feld ↓' : rolls === 0 ? '🎲 Würfeln' : `🎲 Nochmal (${3 - rolls} übrig)`;
-    rollBtn.style.opacity = rolls >= 3 ? '.5' : '1';
+    rollBtn.textContent = rolls >= MAXW ? 'Wähl ein Feld ↓' : rolls === 0 ? '🎲 Würfeln' : `🎲 Nochmal (${MAXW - rolls} übrig)`;
+    rollBtn.style.opacity = rolls >= MAXW ? '.5' : '1';
     table.innerHTML = '';
     CATS.forEach(cat => {
       const b = document.createElement('button');

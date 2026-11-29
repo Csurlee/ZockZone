@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🏰 TURM-VERTEIDIGUNG – bau Türme neben den Weg, damit kein Monster deine Burg erreicht!
 // ---------- 🛠️ LUKI-ECKE ----------
-const START_GOLD  = 120;   // Gold am Anfang
-const BURG_LEBEN  = 10;    // So viele Monster darf die Burg aushalten
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const START_GOLD  = D(180, 120, 90);   // Gold am Anfang
+const BURG_LEBEN  = D(15, 10, 6);    // So viele Monster darf die Burg aushalten
 const TURM_PREIS  = { pfeil: 50, frost: 70, kanone: 100 };
 // ------------------------------------
 const W = 400, H = 300, C = 25;   // Raster 16 × 12 Felder

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🚂 WEICHENSTELLER – jeder Zug hat eine Farbe. Stell die Weichen so, dass er zum Bahnhof
 // mit derselben Farbe fährt! Klick auf eine Weiche, um sie umzustellen.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const ZUEGE     = 20;    // So viele Züge pro Runde
-const TEMPO     = 1.1;   // Wie schnell fahren die Züge?
+const TEMPO     = D(0.85, 1.1, 1.4);   // Wie schnell fahren die Züge?
 const ABSTAND   = 150;   // Wie viele Bilder zwischen zwei Zügen?
 // ------------------------------------
 const W = 400, H = 320;

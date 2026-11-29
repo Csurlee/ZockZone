@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','brkScore'],['Leben','brkLives']);
@@ -11,8 +12,9 @@ export function build(){
   const over=overMsg(wrap,'',start);
   let paddleX,ball,bricks,score,lives,loopId;
   const ROWS=5, COLS=8, BW=40, BH=16, GAP=4;
+  const BS=D(2.4, 3, 3.8);   // 🎚️ Ball-Tempo
   function start(){
-    paddleX=150; ball={x:180,y:380,vx:3,vy:-3}; score=0; lives=3;
+    paddleX=150; ball={x:180,y:380,vx:BS,vy:-BS}; score=0; lives=D(5, 3, 2);
     bricks=[];
     for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) bricks.push({x:c*(BW+GAP)+8, y:r*(BH+GAP)+30, alive:true});
     document.getElementById('brkScore').textContent=0;
@@ -29,7 +31,7 @@ export function build(){
     else if(ball.y>420){
       lives--; document.getElementById('brkLives').textContent=lives;
       if(lives<=0){ sfx.lose(); over.querySelector('div').textContent='Game Over! Punkte: '+score; over.classList.add('show'); return; }
-      ball={x:180,y:380,vx:3,vy:-3};
+      ball={x:180,y:380,vx:BS,vy:-BS};
     }
     bricks.forEach(b=>{
       if(b.alive && ball.x>b.x && ball.x<b.x+BW && ball.y>b.y && ball.y<b.y+BH){

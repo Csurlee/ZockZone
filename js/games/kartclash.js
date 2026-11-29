@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { playerBody, overMsg } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 const CDN = '/js/lib/three.min.js';
 const ARENA = 26;
@@ -260,7 +261,7 @@ export function build() {
         let pd = Math.atan2(pdx, pdz) - k.angle;
         while (pd >  Math.PI) pd -= Math.PI*2;
         while (pd < -Math.PI) pd += Math.PI*2;
-        if (Math.abs(pd) < 0.4) { fireBullet(k); k.shootCooldown = 55; }
+        if (Math.abs(pd) < D(0.25, 0.4, 0.55)) { fireBullet(k); k.shootCooldown = D(95, 55, 35); }   // 🎚️ Wie gut zielen/schießen die Gegner?
       }
     }
   }

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','runScore'],['Rekord','runBest']);
@@ -11,9 +12,10 @@ export function build(){
   const ctx=canvas.getContext('2d');
   const over=overMsg(wrap,'',start);
   let player, obstacles, score, best=0, alive, speed, loopId, frame;
+  const BASE=D(3.2, 4, 5);   // 🎚️ Start-Tempo
   function start(){
     player={y:150, vy:0, jumping:false};
-    obstacles=[]; score=0; alive=true; speed=4; frame=0;
+    obstacles=[]; score=0; alive=true; speed=BASE; frame=0;
     document.getElementById('runScore').textContent=0;
     document.getElementById('runBest').textContent=best;
     over.classList.remove('show');
@@ -29,7 +31,7 @@ export function build(){
     obstacles.forEach(o=>o.x-=speed);
     obstacles=obstacles.filter(o=>o.x>-20);
     obstacles.forEach(o=>{
-      if(!o.passed && o.x+o.w<40){ o.passed=true; sfx.score(); score++; document.getElementById('runScore').textContent=score; speed=4+score*0.08; }
+      if(!o.passed && o.x+o.w<40){ o.passed=true; sfx.score(); score++; document.getElementById('runScore').textContent=score; speed=BASE+score*0.08; }
       if(40+18>o.x && 40-18<o.x+o.w && player.y+15>200-o.h){ die(); }
     });
     draw();

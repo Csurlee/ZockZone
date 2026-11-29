@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Treffer','bsHits'],['Schüsse','bsShots']);
@@ -9,7 +10,7 @@ export function build(){
   wrap.appendChild(gridDiv);
   playerBody.append(scoreEl, wrap, mkHint('Finde und versenke alle Schiffe mit möglichst wenigen Schüssen.'));
   const over=overMsg(wrap,'',start);
-  const SHIP_SIZES=[4,3,3,2,2];
+  const SHIP_SIZES=D([4,3,3,3,2,2], [4,3,3,2,2], [4,3,2,2]);   // 🎚️ Mehr Schiffe = leichter zu treffen
   let grid, shots, hits, shipCells;
   function start(){
     grid=Array.from({length:8},()=>Array(8).fill(0));

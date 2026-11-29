@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,7 +8,8 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🚰 ROHRLEITUNG – dreh die Rohrstücke, bis das Wasser vom Hahn 🚰 bis zur Blume 🌻 fließt!
 // Jedes Level baut der Computer so, dass es garantiert lösbar ist.
 // ---------- 🛠️ LUKI-ECKE ----------
-const GROESSE_START = 4;   // Startgröße des Feldes (wird mit jedem Level größer, bis 7)
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const GROESSE_START = D(3, 4, 5);   // Startgröße des Feldes (wird mit jedem Level größer, bis 7)
 // ------------------------------------
 const S = 336;
 // Verbindungen als Bits: 1 = oben, 2 = rechts, 4 = unten, 8 = links

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','tbScore'],['Runde','tbRound']);
@@ -12,6 +13,7 @@ export function build(){
   const ctx=canvas.getContext('2d');
   const over=overMsg(wrap,'',start);
   let pos, dir, score, round, speed, zoneStart, loopId, nextRoundTimeoutId;
+  const ZONE=D(60, 40, 26);   // Wie breit ist die grüne Zone?
   function start(){
     score=0; round=0;
     document.getElementById('tbScore').textContent=0;
@@ -21,7 +23,7 @@ export function build(){
     nextRound();
   }
   function nextRound(){
-    pos=0; dir=1; speed=3+round*0.4;
+    pos=0; dir=1; speed=D(2, 3, 4)+round*D(0.3, 0.4, 0.55);
     zoneStart=40+Math.random()*200;
     if(loopId) cancelAnimationFrame(loopId);
     loop();
@@ -34,14 +36,14 @@ export function build(){
   }
   function draw(){
     ctx.fillStyle='#0F0B1C'; ctx.fillRect(0,0,320,60);
-    ctx.fillStyle='#16A34A'; ctx.fillRect(zoneStart,20,40,20);
+    ctx.fillStyle='#16A34A'; ctx.fillRect(zoneStart,20,ZONE,20);
     ctx.fillStyle='#C6FF3D'; ctx.fillRect(pos,10,10,40);
   }
   stopBtn.onclick=()=>{
     cancelAnimationFrame(loopId);
     round++;
     document.getElementById('tbRound').textContent=round;
-    if(pos+5>zoneStart && pos+5<zoneStart+40){ score+=10; }
+    if(pos+5>zoneStart && pos+5<zoneStart+ZONE){ score+=10; }
     document.getElementById('tbScore').textContent=score;
     if(round>=8){
       stopBtn.disabled=true;

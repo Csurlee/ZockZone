@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,7 +8,8 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🛸 WELTRAUM-PATROUILLE – flieg durchs All, schieß die Gegner ab und sammle Extras!
 // ⚡ = schneller schießen · 🔱 = Dreifachschuss · 🛡️ = Schutzschild
 // ---------- 🛠️ LUKI-ECKE ----------
-const LEBEN = 3;
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LEBEN = D(5, 3, 2);
 const SCHUSS_PAUSE = 14;   // Bilder zwischen zwei Schüssen (kleiner = schneller)
 // ------------------------------------
 const W = 340, H = 460;

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Richtig','sudCorrect']);
@@ -32,7 +33,7 @@ export function build(){
     solution=genSolution();
     puzzle=solution.map(r=>[...r]);
     fixed=Array.from({length:6},()=>Array(6).fill(true));
-    let toRemove=16;
+    let toRemove=D(10, 16, 22);   // 🎚️ So viele leere Felder
     while(toRemove>0){
       const r=Math.floor(Math.random()*6), c=Math.floor(Math.random()*6);
       if(fixed[r][c]){ fixed[r][c]=false; puzzle[r][c]=0; toRemove--; }

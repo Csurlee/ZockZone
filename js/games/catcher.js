@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🧺 OBSTKORB – fang die Früchte, weich den Bomben aus!
 // ---------- 🛠️ LUKI-ECKE ----------
-const LEBEN        = 3;      // Wie viele Leben hast du?
-const START_TEMPO  = 2.2;    // Wie schnell fallen die Sachen am Anfang?
-const BOMBEN_ANTEIL = 0.18;  // Wie oft kommt eine Bombe? (0.18 = 18 %)
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LEBEN        = D(5, 3, 2);      // Wie viele Leben hast du?
+const START_TEMPO  = D(1.6, 2.2, 3);    // Wie schnell fallen die Sachen am Anfang?
+const BOMBEN_ANTEIL = D(0.1, 0.18, 0.28);  // Wie oft kommt eine Bombe? (0.18 = 18 %)
 // ------------------------------------
 const W = 360, H = 420;
 const FRUITS = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍉', '🍒'];

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -9,7 +10,7 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 const SCHLAGKRAFT = 0.12;   // Wie fest wird der Ball geschlagen?
 const REIBUNG     = 0.985;  // Wie schnell rollt der Ball aus? (näher an 1 = rollt länger)
 // ------------------------------------
-const W = 380, H = 300, R = 7, HOLE_R = 11;
+const W = 380, H = 300, R = 7, HOLE_R = D(15, 11, 8);   // 🎚️ Wie groß ist das Loch?
 // Bahnen: Start, Loch, Wände [x, y, breite, höhe], Par (Schläge, die ein Profi braucht)
 const COURSES = [
   { s: [60, 150], h: [320, 150], walls: [], par: 2 },

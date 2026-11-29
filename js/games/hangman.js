@@ -1,5 +1,8 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
+
+const MAXF=D(8, 6, 4);   // 🎚️ So viele Fehler darfst du machen
 
 export function build(){
   const scoreEl=hud(['Fehler','hangErr']);
@@ -11,7 +14,7 @@ export function build(){
   const kbDiv=document.createElement('div');
   kbDiv.style.cssText='display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:400px;';
   wrap.append(figureEl, wordEl);
-  playerBody.append(scoreEl, wrap, kbDiv, mkHint('Errate das Wort, bevor du 6 Fehler machst.'));
+  playerBody.append(scoreEl, wrap, kbDiv, mkHint(`Errate das Wort, bevor du ${MAXF} Fehler machst.`));
   const over=overMsg(wrap,'',start);
   const WORDS=['COMPUTER','GITARRE','ELEFANT','FENSTER','JOGHURT','REGENBOGEN','TASTATUR','SCHILDKROETE','FUSSBALL','VULKAN'];
   const STAGES=['🙂','😐','😕','😟','😨','😰','💀'];
@@ -19,7 +22,7 @@ export function build(){
   function start(){
     word=WORDS[Math.floor(Math.random()*WORDS.length)];
     guessed=new Set(); errors=0;
-    document.getElementById('hangErr').textContent='0/6';
+    document.getElementById('hangErr').textContent='0/'+MAXF;
     figureEl.textContent=STAGES[0];
     over.classList.remove('show');
     renderWord(); renderKb();
@@ -43,9 +46,9 @@ export function build(){
     guessed.add(l);
     if(!word.includes(l)){
       errors++;
-      document.getElementById('hangErr').textContent=errors+'/6';
-      figureEl.textContent=STAGES[Math.min(errors,6)];
-      if(errors>=6){
+      document.getElementById('hangErr').textContent=errors+'/'+MAXF;
+      figureEl.textContent=STAGES[Math.min(6, Math.round(errors*6/MAXF))];
+      if(errors>=MAXF){
         over.querySelector('div').textContent='Verloren! Das Wort war: '+word;
         over.classList.add('show');
         renderWord(); renderKb();

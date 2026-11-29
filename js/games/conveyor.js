@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🏭 FLIESSBAND – sortier alles in die richtige Kiste, bevor es vom Band fällt!
 // Taste 1 = 🍎 Obst · 2 = 🧸 Spielzeug · 3 = 👕 Kleidung · 4 = ♻️ Müll (oder die Kisten antippen)
 // ---------- 🛠️ LUKI-ECKE ----------
-const LEBEN = 5;
-const START_TEMPO = 1.2;
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LEBEN = D(8, 5, 3);
+const START_TEMPO = D(0.9, 1.2, 1.6);
 // ------------------------------------
 const W = 400, H = 260;
 const BINS = [

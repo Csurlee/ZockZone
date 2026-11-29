@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Züge','slideMoves']);
@@ -12,7 +13,10 @@ export function build(){
   let tiles, moves;
   function start(){
     tiles=[...Array(15).keys()].map(n=>n+1); tiles.push(0);
-    do{ shuffle(); }while(!solvable());
+    // 🎚️ Einfach/Mittel: nur ein paar Züge vom Ziel weg mischen · Schwer: komplett durcheinander
+    const mix=D(25, 70, 0);
+    if(mix){ let last=-1; for(let k=0;k<mix;k++){ const b=tiles.indexOf(0), br=Math.floor(b/4), bc=b%4; const nb=[[br-1,bc],[br+1,bc],[br,bc-1],[br,bc+1]].filter(([r,c])=>r>=0&&r<4&&c>=0&&c<4).map(([r,c])=>r*4+c).filter(i=>i!==last); const i=nb[Math.floor(Math.random()*nb.length)]; [tiles[i],tiles[b]]=[tiles[b],tiles[i]]; last=b; } }
+    else do{ shuffle(); }while(!solvable());
     moves=0;
     document.getElementById('slideMoves').textContent=0;
     over.classList.remove('show');

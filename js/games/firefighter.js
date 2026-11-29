@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,9 +8,10 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🚒 FEUERWEHR – lösch die Feuer in den Fenstern, bevor das Haus abbrennt!
 // Halt die Maus/den Finger gedrückt, um zu spritzen. Der Wassertank füllt sich langsam wieder auf.
 // ---------- 🛠️ LUKI-ECKE ----------
-const LEBEN = 100;        // Wie viel hält das Haus aus?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LEBEN = D(150, 100, 70);        // Wie viel hält das Haus aus?
 const TANK  = 100;        // Wie viel Wasser passt in den Tank?
-const SPRITZ_STAERKE = 2.2; // Wie schnell löscht der Strahl?
+const SPRITZ_STAERKE = D(3, 2.2, 1.7); // Wie schnell löscht der Strahl?
 // ------------------------------------
 const W = 380, H = 400, TRUCK = { x: 190, y: 370 };
 const WINDOWS = []; for(let r = 0; r < 3; r++) for(let c = 0; c < 4; c++) WINDOWS.push({ x: 70 + c * 80, y: 70 + r * 80 });

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','tetScore'],['Level','tetLevel']);
@@ -10,6 +11,7 @@ export function build(){
   const ctx=canvas.getContext('2d');
   const over=overMsg(wrap,'',start);
   const COLS=10, ROWS=18, CELL=20;
+  const START=D(850, 600, 420);   // 🎚️ Millisekunden bis der Stein eins runterfällt
   const SHAPES=[
     [[1,1,1,1]],
     [[1,1],[1,1]],
@@ -23,7 +25,7 @@ export function build(){
   let grid, cur, curColor, curX, curY, score, level, dropInterval, loopId, lastDrop;
   function start(){
     grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));
-    score=0; level=1; dropInterval=600; lastDrop=null;
+    score=0; level=1; dropInterval=START; lastDrop=null;
     document.getElementById('tetScore').textContent=0;
     document.getElementById('tetLevel').textContent=1;
     over.classList.remove('show');
@@ -63,7 +65,7 @@ export function build(){
     if(cleared){ sfx.tetClear();
       score += cleared*100; document.getElementById('tetScore').textContent=score;
       level = 1+Math.floor(score/500); document.getElementById('tetLevel').textContent=level;
-      dropInterval=Math.max(150,600-level*40);
+      dropInterval=Math.max(D(220, 150, 100),START-level*40);
     }
   }
   function rotate(){ sfx.tetRotate();

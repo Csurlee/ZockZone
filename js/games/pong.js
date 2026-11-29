@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Du','pongP'], ['CPU','pongC']);
@@ -27,7 +28,8 @@ export function build(){
     if(ball.x<0){ cScore++; sfx.score(); document.getElementById('pongC').textContent=cScore; reset(); }
     if(ball.x>400){ pScore++; sfx.score(); document.getElementById('pongP').textContent=pScore; reset(); }
     const cCenter=cY+PH/2;
-    if(cCenter < ball.y-8) cY+=3.2; else if(cCenter>ball.y+8) cY-=3.2;
+    const cpuSpeed=D(2.3, 3.2, 4.3);   // Wie schnell ist der Computer-Schläger?
+    if(cCenter < ball.y-8) cY+=cpuSpeed; else if(cCenter>ball.y+8) cY-=cpuSpeed;
     cY=Math.max(0,Math.min(220,cY));
     draw();
     if(pScore>=5 || cScore>=5){ pScore>=5 ? sfx.win() : sfx.lose(); over.querySelector('div').textContent = pScore>=5?'Du gewinnst! 🎉':'CPU gewinnt.'; over.classList.add('show'); return; }

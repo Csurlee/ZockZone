@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Level','mazeLevel'],['Zeit','mazeTime']);
@@ -27,7 +28,7 @@ export function build(){
     carve(0,0);
   }
   function start(lvl){
-    level=lvl; timeLeft=45-Math.min(20,level*3);
+    level=lvl; timeLeft=D(70, 45, 32)-Math.min(20,level*3);   // 🎚️ Zeit pro Labyrinth
     document.getElementById('mazeLevel').textContent=level;
     document.getElementById('mazeTime').textContent=timeLeft;
     over.classList.remove('show');

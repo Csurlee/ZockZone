@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🪂 FALLSCHIRM – lenk den Fallschirmspringer aufs Boot! Achtung, der Wind ändert sich.
 // Je näher an der Mitte vom Boot, desto mehr Punkte.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const SPRUENGE = 8;      // Wie viele Sprünge pro Runde?
-const MAX_WIND = 1.2;    // Wie stark kann der Wind wehen?
+const MAX_WIND = D(0.6, 1.2, 1.8);    // Wie stark kann der Wind wehen?
 // ------------------------------------
 const W = 360, H = 440, SEA = 400;
 

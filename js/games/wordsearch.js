@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🔍 WORTSUCHE – finde alle versteckten Wörter! Zieh vom ersten bis zum letzten Buchstaben.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const GROESSE = 10;        // 10 × 10 Buchstaben
-const ANZAHL  = 7;         // So viele Wörter pro Runde
+const ANZAHL  = D(5, 7, 9);         // So viele Wörter pro Runde
 // Hier kannst du eigene Wörter dazuschreiben (nur Großbuchstaben, ohne Umlaute, max. 10 Buchstaben)
 const WOERTER = ['ZOCKEN', 'PIXEL', 'KONSOLE', 'LEVEL', 'PUNKTE', 'SPIELER', 'JOYSTICK', 'HIGHSCORE', 'ROBOTER', 'RAKETE',
   'DRACHE', 'PIRAT', 'SCHATZ', 'BURG', 'RITTER', 'ZAUBER', 'PLANET', 'KOMET', 'TIGER', 'DELFIN', 'KATZE', 'HUND',

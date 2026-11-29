@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -39,7 +40,7 @@ export function build(){
   function start(){
     clearTimeout(timer);
     deck = []; SUITS.forEach(s => VALUES.forEach(v => deck.push({ s, v }))); deck.sort(() => Math.random() - .5);
-    me = deck.splice(0, START_KARTEN); cpu = deck.splice(0, START_KARTEN);
+    me = deck.splice(0, START_KARTEN + D(-1, 0, 1)); cpu = deck.splice(0, START_KARTEN);   // 🎚️ Einfach: du hast eine Karte weniger
     let first; do { first = deck.shift(); if(['7', '8', 'B'].includes(first.v)) deck.push(first); else break; } while(true);
     pile = [first]; wishSuit = null; drawPenalty = 0; turn = 'me'; done = false;
     over.classList.remove('show'); render();
@@ -92,7 +93,8 @@ export function build(){
     }
     // Strategie: Buben aufheben, sonst Karte der häufigsten eigenen Farbe
     const cnt = s => cpu.filter(c => c.s === s).length;
-    options.sort((a, b) => (a.v === 'B') - (b.v === 'B') || cnt(b.s) - cnt(a.s));
+    if(D(true, false, false)) options.sort(() => Math.random() - 0.5);   // 🎚️ Einfach: der Computer spielt irgendeine Karte
+    else options.sort((a, b) => (a.v === 'B') - (b.v === 'B') || cnt(b.s) - cnt(a.s));
     const c = options[0];
     const r = play(c, 'cpu', cpu);
     if(r === 'end') return;

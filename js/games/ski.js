@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // ⛷️ SKI-SLALOM – fahr durch die Tore (zwischen die Fahnen) und weich den Bäumen aus!
 // ---------- 🛠️ LUKI-ECKE ----------
-const START_TEMPO = 2.6;   // Wie schnell geht es am Anfang den Berg runter?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const START_TEMPO = D(2, 2.6, 3.3);   // Wie schnell geht es am Anfang den Berg runter?
 const LENKUNG     = 0.35;  // Wie schnell kann man lenken?
-const LEBEN       = 3;     // So viele verpasste Tore / Bäume darfst du
+const LEBEN       = D(5, 3, 2);     // So viele verpasste Tore / Bäume darfst du
 // ------------------------------------
 const W = 340, H = 460;
 

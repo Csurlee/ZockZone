@@ -1,5 +1,8 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
+
+const VERSUCHE = D(8, 6, 4);   // 🎚️ So viele Versuche hast du
 
 export function build(){
   const scoreEl=hud(['Versuch','wrdTry']);
@@ -20,7 +23,7 @@ export function build(){
   function start(){
     word=WORDS[Math.floor(Math.random()*WORDS.length)];
     tries=0; guesses=[];
-    document.getElementById('wrdTry').textContent='0/6';
+    document.getElementById('wrdTry').textContent='0/'+VERSUCHE;
     over.classList.remove('show');
     input.disabled=false; submitBtn.disabled=false;
     render();
@@ -44,7 +47,7 @@ export function build(){
     const guess=input.value.toUpperCase();
     if(guess.length!==5){ sfx.wrong(); return; }
     tries++;
-    document.getElementById('wrdTry').textContent=tries+'/6';
+    document.getElementById('wrdTry').textContent=tries+'/'+VERSUCHE;
     const wLetters=word.split('');
     const guessLetters=guess.split('');
     const states=new Array(5).fill('miss');
@@ -65,7 +68,7 @@ export function build(){
       input.disabled=true; submitBtn.disabled=true;
       over.querySelector('div').textContent='Richtig! 🎉 ('+tries+' Versuche)';
       over.classList.add('show');
-    } else if(tries>=6){
+    } else if(tries>=VERSUCHE){
       input.disabled=true; submitBtn.disabled=true;
       over.querySelector('div').textContent='Verloren! Das Wort war: '+word;
       over.classList.add('show');

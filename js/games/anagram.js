@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','anaScore'],['Zeit','anaTime']);
@@ -23,7 +24,7 @@ export function build(){
     return arr.join('');
   }
   function start(){
-    score=0; timeLeft=60;
+    score=0; timeLeft=D(90, 60, 40);
     document.getElementById('anaScore').textContent=0;
     document.getElementById('anaTime').textContent=timeLeft;
     over.classList.remove('show');

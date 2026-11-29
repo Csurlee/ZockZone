@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','trfScore'],['Rekord','trfBest']);
@@ -10,9 +11,10 @@ export function build(){
   const ctx=canvas.getContext('2d');
   const over=overMsg(wrap,'',start);
   const LANES=[30,110,190];
+  const BASE=D(2.3, 3, 3.8);   // 🎚️ Start-Tempo
   let lane, cars, score, best=0, alive, speed, loopId, frame;
   function start(){
-    lane=1; cars=[]; score=0; alive=true; speed=3; frame=0;
+    lane=1; cars=[]; score=0; alive=true; speed=BASE; frame=0;
     document.getElementById('trfScore').textContent=0;
     document.getElementById('trfBest').textContent=best;
     over.classList.remove('show');
@@ -27,7 +29,7 @@ export function build(){
     }
     cars.forEach(c=>c.y+=speed);
     cars.forEach(c=>{
-      if(!c.passed && c.y>360){ c.passed=true; score++; document.getElementById('trfScore').textContent=score; speed=3+score*0.08; }
+      if(!c.passed && c.y>360){ c.passed=true; score++; document.getElementById('trfScore').textContent=score; speed=BASE+score*0.08; }
     });
     cars=cars.filter(c=>c.y<420);
     cars.forEach(c=>{

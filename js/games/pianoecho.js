@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🎹 KLAVIER-ECHO – hör dir die Melodie an und spiel sie nach! Jede Runde kommt ein Ton dazu.
 // Die Melodien werden zufällig erfunden – jede Runde ein neues kleines Lied.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const START_LAENGE = 3;    // Mit wie vielen Tönen geht es los?
-const TEMPO_MS     = 480;  // Pause zwischen den Tönen beim Vorspielen
+const TEMPO_MS     = D(650, 480, 350);  // Pause zwischen den Tönen beim Vorspielen
 // ------------------------------------
 const KEYS = [
   { n: 'C', f: 261.63, k: 'a' }, { n: 'D', f: 293.66, k: 's' }, { n: 'E', f: 329.63, k: 'd' }, { n: 'F', f: 349.23, k: 'f' },

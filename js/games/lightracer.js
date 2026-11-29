@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -38,9 +39,9 @@ export function build(){
   const free = (x, y) => x >= 0 && x < COLS && y >= 0 && y < ROWS && grid[y][x] === -1;
   function cpuThink(b){
     const opts = [[b.dx, b.dy], [b.dy, -b.dx], [-b.dy, b.dx]];
-    const space = ([dx, dy]) => { let n = 0, x = b.x, y = b.y; while(n < 12 && free(x + dx, y + dy)){ x += dx; y += dy; n++; } return n + Math.random() * 0.5; };
+    const space = ([dx, dy]) => { let n = 0, x = b.x, y = b.y; while(n < D(4, 12, 20) && free(x + dx, y + dy)){ x += dx; y += dy; n++; } return n + Math.random() * 0.5; };
     const best = opts.sort((a, c) => space(c) - space(a))[0];
-    if(space([b.dx, b.dy]) < 3 || Math.random() < 0.05) b.nd = best;
+    if(space([b.dx, b.dy]) < D(2, 3, 4) || Math.random() < 0.05) b.nd = best;   // 🎚️ Wie weit schaut der Computer voraus?
   }
   function step(){
     if(cpu) cpuThink(bikes[1]);

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -45,7 +46,7 @@ export function build(){
     clearTimeout(timer);
     pile = []; for(let a = 0; a <= 6; a++) for(let b = a; b <= 6; b++) pile.push([a, b]);
     pile.sort(() => Math.random() - .5);
-    me = pile.splice(0, START_STEINE); cpu = pile.splice(0, START_STEINE);
+    me = pile.splice(0, START_STEINE + D(-1, 0, 1)); cpu = pile.splice(0, START_STEINE);   // 🎚️ Einfach: du hast einen Stein weniger
     chain = []; pending = null; done = false; passes = 0;
     // Wer den höchsten Pasch hat, fängt an
     const dbl = h => Math.max(-1, ...h.filter(t => t[0] === t[1]).map(t => t[0]));
@@ -89,7 +90,8 @@ export function build(){
     let playable = cpu.map((t, i) => [t, i, options(t)]).filter(x => x[2].length);
     while(!playable.length && pile.length){ cpu.push(pile.shift()); playable = cpu.map((t, i) => [t, i, options(t)]).filter(x => x[2].length); }
     if(!playable.length){ passes++; if(passes >= 2) return finish('block'); turn = 'me'; render('Der Computer muss passen. Du bist dran!'); return; }
-    playable.sort((a, b) => (b[0][0] + b[0][1]) - (a[0][0] + a[0][1]));   // schwere Steine zuerst loswerden
+    if(D(true, false, false)) playable.sort(() => Math.random() - 0.5);   // 🎚️ Einfach: der Computer legt irgendeinen Stein
+    else playable.sort((a, b) => (b[0][0] + b[0][1]) - (a[0][0] + a[0][1]));   // schwere Steine zuerst loswerden
     const [t, i, o] = playable[0];
     cpu.splice(i, 1); place(t, o[Math.floor(Math.random() * o.length)]);
     if(!cpu.length) return finish('cpu');

@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🛡️ METEOR-SCHILD – dreh den Schild um deinen Planeten und fang die Meteore ab!
 // ---------- 🛠️ LUKI-ECKE ----------
-const SCHILD_BREITE = 0.9;   // Wie breit ist der Schild? (in Bogenmaß, 0.9 ≈ 52°)
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const SCHILD_BREITE = D(1.2, 0.9, 0.7);   // Wie breit ist der Schild? (in Bogenmaß, 0.9 ≈ 52°)
 const DREH_TEMPO    = 0.07;  // Wie schnell dreht der Schild mit den Tasten?
-const PLANET_LEBEN  = 5;     // So viele Treffer hält der Planet aus
+const PLANET_LEBEN  = D(8, 5, 3);     // So viele Treffer hält der Planet aus
 // ------------------------------------
 const W = 360, H = 360, CX = W / 2, CY = H / 2, PLANET_R = 34, SHIELD_R = 58;
 

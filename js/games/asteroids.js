@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','astScore'],['Leben','astLives']);
@@ -12,8 +13,8 @@ export function build(){
   let ship, bullets, rocks, score, lives, keys, loopId;
   function start(){
     ship={x:180,y:180,a:-Math.PI/2,vx:0,vy:0};
-    bullets=[]; rocks=[]; score=0; lives=3; keys={};
-    for(let i=0;i<5;i++) spawnRock();
+    bullets=[]; rocks=[]; score=0; lives=D(5, 3, 2); keys={};
+    for(let i=0;i<D(3, 5, 7);i++) spawnRock();
     document.getElementById('astScore').textContent=0;
     document.getElementById('astLives').textContent=lives;
     over.classList.remove('show');
@@ -42,7 +43,7 @@ export function build(){
       });
     });
     rocks=rocks.filter(r=>!r.dead);
-    if(rocks.length===0){ for(let i=0;i<5;i++) spawnRock(); }
+    if(rocks.length===0){ for(let i=0;i<D(3, 5, 7);i++) spawnRock(); }
     let hitThisFrame=false;
     rocks.forEach(r=>{
       if(hitThisFrame) return;

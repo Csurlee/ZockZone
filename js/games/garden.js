@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🌱 GEMÜSEGARTEN – kauf Samen, pflanz sie, gieß sie und ernte, wenn sie reif sind!
 // Wer nicht gießt, dessen Pflanzen vertrocknen. Schaffst du 500 Münzen in 3 Minuten?
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const SPIELZEIT = 180;   // Sekunden
-const ZIEL      = 500;   // Münzen-Ziel
+const ZIEL      = D(350, 500, 700);   // Münzen-Ziel
 const PFLANZEN = [
   { id: 'karotte', icon: '🥕', preis: 5,  verkauf: 14, wachsen: 8 },
   { id: 'tomate',  icon: '🍅', preis: 10, verkauf: 30, wachsen: 14 },

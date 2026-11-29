@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🐧 PINGUIN-RUTSCHE – auf dem Eis rutscht der Pinguin, bis er an einen Stein oder Rand stößt.
 // Bring ihn zum Fisch 🐟 in möglichst wenigen Zügen! Jedes Level ist garantiert lösbar.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const GROESSE = 8;
-const STEINE  = 12;   // Wie viele Steine liegen auf dem Eis?
+const STEINE  = D(14, 12, 10);   // Wie viele Steine liegen auf dem Eis?
 // ------------------------------------
 const S = 352, C = S / GROESSE;
 

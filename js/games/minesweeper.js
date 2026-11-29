@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Flaggen','minFlags'],['Felder','minLeft']);
@@ -10,7 +11,7 @@ export function build(){
   const flagBtn=mkButton('🚩 Flaggen-Modus: Aus','var(--card)','#fff');
   playerBody.append(scoreEl, flagBtn, wrap, mkHint('Klicke Felder auf. Zahl = Anzahl Minen drumherum. Flaggen-Modus zum Markieren.'));
   const over=overMsg(wrap,'',start);
-  const SIZE=9, MINES=10;
+  const SIZE=9, MINES=D(7, 10, 15);   // 🎚️ So viele Minen
   let board, revealed, flagged, flagMode=false, alive;
   flagBtn.onclick=()=>{ flagMode=!flagMode; flagBtn.textContent='🚩 Flaggen-Modus: '+(flagMode?'An':'Aus'); };
   function start(){

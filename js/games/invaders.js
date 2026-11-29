@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','invScore'],['Leben','invLives']);
@@ -12,7 +13,7 @@ export function build(){
   const over=overMsg(wrap,'',start);
   let playerX, bullets, enemies, eDir, score, lives, keys, loopId, frame;
   function start(){
-    playerX=170; bullets=[]; score=0; lives=3; keys={}; eDir=1; frame=0;
+    playerX=170; bullets=[]; score=0; lives=D(5, 3, 2); keys={}; eDir=1; frame=0;
     enemies=[];
     for(let r=0;r<4;r++)for(let c=0;c<7;c++) enemies.push({x:30+c*40,y:30+r*30,alive:true});
     document.getElementById('invScore').textContent=0;
@@ -26,7 +27,7 @@ export function build(){
     if(keys['ArrowLeft']) playerX=Math.max(0,playerX-4);
     if(keys['ArrowRight']) playerX=Math.min(340,playerX+4);
     bullets.forEach(b=>b.y-=6); bullets=bullets.filter(b=>b.y>0);
-    if(frame%40===0){
+    if(frame%D(55, 40, 28)===0){
       let hitEdge=false;
       enemies.forEach(en=>{ if(en.alive){ en.x+=eDir*8; if(en.x<10||en.x>330) hitEdge=true; } });
       if(hitEdge){ eDir*=-1; enemies.forEach(en=>en.y+=14); }

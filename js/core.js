@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import { t, getLang } from './i18n.js?v=20261129e';
 import { GAMES } from './games-list.js?v=20261123f';
 import { makeHD } from './hd.js?v=20261122r';
+import { getDiff, setDiff } from './diff.js';
 import { countGame, mergeAccountStats, checkBadges } from './badges.js?v=20261129e';
 
 // 🛡️ Klick-Falle verhindern: Packt eine fremde Seite ZockZone in einen Rahmen, springen wir raus (oder zeigen nichts).
@@ -119,6 +120,23 @@ function mergeAccountFavs(){
   favLoggedIn = loggedIn;
 }
 window.addEventListener('zz:auth-changed', () => { mergeAccountFavs(); mergeAccountStats(); });
+
+// ============ 🎚️ SCHWIERIGKEIT ============
+// Spiele ohne Stufen (reines Glück oder 2 Spieler an einem Gerät): da wird der Schalter ausgeblendet
+const NO_DIFF = new Set(['blackjack', 'clicker', 'connect4', 'checkers', 'dice', 'muehle', 'pumpdare', 'quiz', 'reaction', 'rps', 'scale', 'nim', 'paintnumbers', 'parking', 'quickdraw', 'reversi', 'tanks', 'ttt', 'ultimatettt', 'snakesladders', 'tugofwar', 'slots']);
+function renderDiffBar(id){
+  const bar = document.getElementById('diffBar'); if(!bar) return;
+  if(NO_DIFF.has(id)){ bar.hidden = true; return; }
+  bar.hidden = false;
+  const d = getDiff();
+  bar.innerHTML = [['easy', '🟢', L('Einfach', 'Easy')], ['normal', '🟡', L('Mittel', 'Medium')], ['hard', '🔴', L('Schwer', 'Hard')]]
+    .map(([k, ic, name]) => `<button class="diff-btn diff-${k}${d === k ? ' on' : ''}" data-diff="${k}">${ic} ${name}</button>`).join('');
+  bar.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => {
+    if(b.dataset.diff === getDiff()) return;
+    setDiff(b.dataset.diff);
+    if(currentGameId) loadGame(currentGameId);   // neu starten mit der neuen Stufe
+  }));
+}
 
 // ============ 🏅 ABZEICHEN ============
 // Alles dazu steht in js/badges.js (100 Abzeichen + Statistik)
@@ -347,107 +365,108 @@ function closeGame(){
   playerBody.style.zoom = '';
 }
 
+// Wo jedes Spiel liegt (Datei + Version)
 const builders = {
-  snake: () => import('./games/snake.js'),
-  twenty48: () => import('./games/twenty48.js?v=20261122n'),
-  memory: () => import('./games/memory.js'),
-  whack: () => import('./games/whack.js'),
-  flappy: () => import('./games/flappy.js'),
-  ttt: () => import('./games/ttt.js'),
-  billiard: () => import('./games/billiard.js?v=20261122l'),
-  blackjack: () => import('./games/blackjack.js?v=20261122a'),
-  pong: () => import('./games/pong.js'),
-  breakout: () => import('./games/breakout.js'),
-  minesweeper: () => import('./games/minesweeper.js'),
-  simon: () => import('./games/simon.js'),
-  connect4: () => import('./games/connect4.js'),
-  tetris: () => import('./games/tetris.js'),
-  reaction: () => import('./games/reaction.js'),
-  rps: () => import('./games/rps.js?v=20261122a'),
-  dice: () => import('./games/dice.js'),
-  hangman: () => import('./games/hangman.js?v=20261122a'),
-  mathblitz: () => import('./games/mathblitz.js'),
-  stroop: () => import('./games/stroop.js'),
-  runner: () => import('./games/runner.js'),
-  asteroids: () => import('./games/asteroids.js'),
-  invaders: () => import('./games/invaders.js'),
-  maze: () => import('./games/maze.js'),
-  bubble: () => import('./games/bubble.js'),
-  sliding: () => import('./games/sliding.js'),
-  wordle: () => import('./games/wordle.js'),
-  traffic: () => import('./games/traffic.js'),
-  checkers: () => import('./games/checkers.js'),
-  reversi: () => import('./games/reversi.js'),
-  battleship: () => import('./games/battleship.js'),
-  quiz: () => import('./games/quiz.js'),
-  guessnumber: () => import('./games/guessnumber.js?v=20261122a'),
-  fruitslice: () => import('./games/fruitslice.js?v=20261122a'),
-  rhythm: () => import('./games/rhythm.js'),
-  anagram: () => import('./games/anagram.js'),
-  lightsout: () => import('./games/lightsout.js'),
-  hanoi: () => import('./games/hanoi.js'),
-  nim: () => import('./games/nim.js'),
-  sudoku: () => import('./games/sudoku.js'),
-  snakesladders: () => import('./games/snakesladders.js'),
-  darts: () => import('./games/darts.js'),
-  clicker: () => import('./games/clicker.js'),
-  airhockey: () => import('./games/airhockey.js?v=20261123h'),
-  timingbar: () => import('./games/timingbar.js'),
-  match3: () => import('./games/match3.js'),
-  typing: () => import('./games/typing.js'),
-  slots: () => import('./games/slots.js'),
-  racer: () => import('./games/racer.js'),
-  kartclash: () => import('./games/kartclash.js'),
-  tanks: () => import('./games/tanks.js?v=20261122d'),
-  basketball: () => import('./games/basketball.js?v=20261123i'),
-  balloons: () => import('./games/balloons.js?v=20261123i'),
-  catcher: () => import('./games/catcher.js?v=20261123i'),
-  cloudjump: () => import('./games/cloudjump.js?v=20261123i'),
-  dotsboxes: () => import('./games/dotsboxes.js?v=20261123i'),
-  fishing: () => import('./games/fishing.js?v=20261123i'),
-  flood: () => import('./games/flood.js?v=20261123i'),
-  muehle: () => import('./games/muehle.js?v=20261123i'),
-  numbermemory: () => import('./games/numbermemory.js?v=20261123i'),
-  stacker: () => import('./games/stacker.js?v=20261123i'),
-  minigolf: () => import('./games/minigolf.js?v=20261123i'),
-  rocketland: () => import('./games/rocketland.js?v=20261123i'),
-  ski: () => import('./games/ski.js?v=20261123i'),
-  towerdefense: () => import('./games/towerdefense.js?v=20261123i'),
-  bowling: () => import('./games/bowling.js?v=20261123i'),
-  codebreaker: () => import('./games/codebreaker.js?v=20261123i'),
-  timesrace: () => import('./games/timesrace.js?v=20261123i'),
-  clockquiz: () => import('./games/clockquiz.js?v=20261123i'),
-  meteorshield: () => import('./games/meteorshield.js?v=20261123i'),
-  trainswitch: () => import('./games/trainswitch.js?v=20261123i'),
-  wordsearch: () => import('./games/wordsearch.js?v=20261123i'),
-  fivedice: () => import('./games/fivedice.js?v=20261123i'),
-  paintnumbers: () => import('./games/paintnumbers.js?v=20261123i'),
-  pianoecho: () => import('./games/pianoecho.js?v=20261123i'),
-  parking: () => import('./games/parking.js?v=20261123i'),
-  canthrow: () => import('./games/canthrow.js?v=20261123i'),
-  quickdraw: () => import('./games/quickdraw.js?v=20261123i'),
-  tugofwar: () => import('./games/tugofwar.js?v=20261123i'),
-  maumau: () => import('./games/maumau.js?v=20261123i'),
-  numbersprint: () => import('./games/numbersprint.js?v=20261123i'),
-  flipper: () => import('./games/flipper.js?v=20261123i'),
-  duckcross: () => import('./games/duckcross.js?v=20261123i'),
-  treasure: () => import('./games/treasure.js?v=20261123i'),
-  laser: () => import('./games/laser.js?v=20261123i'),
-  penguinslide: () => import('./games/penguinslide.js?v=20261123i'),
-  garden: () => import('./games/garden.js?v=20261123i'),
-  lightracer: () => import('./games/lightracer.js?v=20261123i'),
-  parachute: () => import('./games/parachute.js?v=20261123i'),
-  chainreaction: () => import('./games/chainreaction.js?v=20261123i'),
-  pipes: () => import('./games/pipes.js?v=20261123i'),
-  domino: () => import('./games/domino.js?v=20261123i'),
-  pumpdare: () => import('./games/pumpdare.js?v=20261123i'),
-  conveyor: () => import('./games/conveyor.js?v=20261123i'),
-  spacepatrol: () => import('./games/spacepatrol.js?v=20261123i'),
-  scale: () => import('./games/scale.js?v=20261123i'),
-  beeflight: () => import('./games/beeflight.js?v=20261123i'),
-  firefighter: () => import('./games/firefighter.js?v=20261123i'),
-  ultimatettt: () => import('./games/ultimatettt.js?v=20261123i'),
-  numpyramid: () => import('./games/numpyramid.js?v=20261123i')
+  snake: './games/snake.js?v=20261129f',
+  twenty48: './games/twenty48.js?v=20261129f',
+  memory: './games/memory.js?v=20261129f',
+  whack: './games/whack.js?v=20261129f',
+  flappy: './games/flappy.js?v=20261129f',
+  ttt: './games/ttt.js?v=20261129f',
+  billiard: './games/billiard.js?v=20261129f',
+  blackjack: './games/blackjack.js?v=20261129f',
+  pong: './games/pong.js?v=20261129f',
+  breakout: './games/breakout.js?v=20261129f',
+  minesweeper: './games/minesweeper.js?v=20261129f',
+  simon: './games/simon.js?v=20261129f',
+  connect4: './games/connect4.js?v=20261129f',
+  tetris: './games/tetris.js?v=20261129f',
+  reaction: './games/reaction.js?v=20261129f',
+  rps: './games/rps.js?v=20261129f',
+  dice: './games/dice.js?v=20261129f',
+  hangman: './games/hangman.js?v=20261129f',
+  mathblitz: './games/mathblitz.js?v=20261129f',
+  stroop: './games/stroop.js?v=20261129f',
+  runner: './games/runner.js?v=20261129f',
+  asteroids: './games/asteroids.js?v=20261129f',
+  invaders: './games/invaders.js?v=20261129f',
+  maze: './games/maze.js?v=20261129f',
+  bubble: './games/bubble.js?v=20261129f',
+  sliding: './games/sliding.js?v=20261129f',
+  wordle: './games/wordle.js?v=20261129f',
+  traffic: './games/traffic.js?v=20261129f',
+  checkers: './games/checkers.js?v=20261129f',
+  reversi: './games/reversi.js?v=20261129f',
+  battleship: './games/battleship.js?v=20261129f',
+  quiz: './games/quiz.js?v=20261129f',
+  guessnumber: './games/guessnumber.js?v=20261129f',
+  fruitslice: './games/fruitslice.js?v=20261129f',
+  rhythm: './games/rhythm.js?v=20261129f',
+  anagram: './games/anagram.js?v=20261129f',
+  lightsout: './games/lightsout.js?v=20261129f',
+  hanoi: './games/hanoi.js?v=20261129f',
+  nim: './games/nim.js?v=20261129f',
+  sudoku: './games/sudoku.js?v=20261129f',
+  snakesladders: './games/snakesladders.js?v=20261129f',
+  darts: './games/darts.js?v=20261129f',
+  clicker: './games/clicker.js?v=20261129f',
+  airhockey: './games/airhockey.js?v=20261129f',
+  timingbar: './games/timingbar.js?v=20261129f',
+  match3: './games/match3.js?v=20261129f',
+  typing: './games/typing.js?v=20261129f',
+  slots: './games/slots.js?v=20261129f',
+  racer: './games/racer.js?v=20261129f',
+  kartclash: './games/kartclash.js?v=20261129f',
+  tanks: './games/tanks.js?v=20261129f',
+  basketball: './games/basketball.js?v=20261129f',
+  balloons: './games/balloons.js?v=20261129f',
+  catcher: './games/catcher.js?v=20261129f',
+  cloudjump: './games/cloudjump.js?v=20261129f',
+  dotsboxes: './games/dotsboxes.js?v=20261129f',
+  fishing: './games/fishing.js?v=20261129f',
+  flood: './games/flood.js?v=20261129f',
+  muehle: './games/muehle.js?v=20261129f',
+  numbermemory: './games/numbermemory.js?v=20261129f',
+  stacker: './games/stacker.js?v=20261129f',
+  minigolf: './games/minigolf.js?v=20261129f',
+  rocketland: './games/rocketland.js?v=20261129f',
+  ski: './games/ski.js?v=20261129f',
+  towerdefense: './games/towerdefense.js?v=20261129f',
+  bowling: './games/bowling.js?v=20261129f',
+  codebreaker: './games/codebreaker.js?v=20261129f',
+  timesrace: './games/timesrace.js?v=20261129f',
+  clockquiz: './games/clockquiz.js?v=20261129f',
+  meteorshield: './games/meteorshield.js?v=20261129f',
+  trainswitch: './games/trainswitch.js?v=20261129f',
+  wordsearch: './games/wordsearch.js?v=20261129f',
+  fivedice: './games/fivedice.js?v=20261129f',
+  paintnumbers: './games/paintnumbers.js?v=20261129f',
+  pianoecho: './games/pianoecho.js?v=20261129f',
+  parking: './games/parking.js?v=20261129f',
+  canthrow: './games/canthrow.js?v=20261129f',
+  quickdraw: './games/quickdraw.js?v=20261129f',
+  tugofwar: './games/tugofwar.js?v=20261129f',
+  maumau: './games/maumau.js?v=20261129f',
+  numbersprint: './games/numbersprint.js?v=20261129f',
+  flipper: './games/flipper.js?v=20261129f',
+  duckcross: './games/duckcross.js?v=20261129f',
+  treasure: './games/treasure.js?v=20261129f',
+  laser: './games/laser.js?v=20261129f',
+  penguinslide: './games/penguinslide.js?v=20261129f',
+  garden: './games/garden.js?v=20261129f',
+  lightracer: './games/lightracer.js?v=20261129f',
+  parachute: './games/parachute.js?v=20261129f',
+  chainreaction: './games/chainreaction.js?v=20261129f',
+  pipes: './games/pipes.js?v=20261129f',
+  domino: './games/domino.js?v=20261129f',
+  pumpdare: './games/pumpdare.js?v=20261129f',
+  conveyor: './games/conveyor.js?v=20261129f',
+  spacepatrol: './games/spacepatrol.js?v=20261129f',
+  scale: './games/scale.js?v=20261129f',
+  beeflight: './games/beeflight.js?v=20261129f',
+  firefighter: './games/firefighter.js?v=20261129f',
+  ultimatettt: './games/ultimatettt.js?v=20261129f',
+  numpyramid: './games/numpyramid.js?v=20261129f'
 };
 
 async function loadGame(id){
@@ -455,7 +474,11 @@ async function loadGame(id){
   playerBody.innerHTML = '';
   playerBody.style.zoom = '';
   window.__restartCurrent = null;
-  const mod = await builders[id]();
+  // Die Stufe (einfach/mittel/schwer) hängt an der Adresse → das Spiel wird mit den passenden Werten neu geladen
+  const url = builders[id], diff = getDiff();
+  renderDiffBar(id);
+  const mod = await import(url + (url.includes('?') ? '&' : '?') + 'd=' + diff);
+  if(currentGameId !== id) return;
   currentCleanup = mod.build();
   requestAnimationFrame(fitGame);
   setTimeout(fitGame, 200);
@@ -474,7 +497,8 @@ function fitSpace(){
   const boxW = overlay.clientWidth  - parseFloat(ocs.paddingLeft) - parseFloat(ocs.paddingRight);
   const boxH = overlay.clientHeight - parseFloat(ocs.paddingTop)  - parseFloat(ocs.paddingBottom);
   const topH = overlay.querySelector('.player-top').offsetHeight;
-  return { boxW, boxH: boxH - topH - 2 };
+  const diffH = document.getElementById('diffBar')?.offsetHeight || 0;   // 🎚️ Stufen-Schalter braucht auch Platz
+  return { boxW, boxH: boxH - topH - diffH - 2 };
 }
 function fitGame(){
   if(!overlay.classList.contains('open')) return;

@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🧠 ZAHLEN-GEDÄCHTNIS – merk dir die Zahl! Jede Runde wird sie eine Ziffer länger.
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const START_LAENGE = 3;     // Mit wie vielen Ziffern geht es los?
-const ZEIT_PRO_ZIFFER = 0.7; // Sekunden Anschauzeit pro Ziffer
+const ZEIT_PRO_ZIFFER = D(1.1, 0.7, 0.45); // Sekunden Anschauzeit pro Ziffer
 // ------------------------------------
 
 export function build(){

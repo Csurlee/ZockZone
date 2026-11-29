@@ -1,15 +1,17 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🚀 RAKETEN-LANDUNG – lande sanft und gerade auf der Plattform, bevor der Sprit alle ist!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const SCHWERKRAFT = 0.035;  // Mond-Schwerkraft (Erde wäre viel stärker!)
 const SCHUB       = 0.085;  // Wie stark ist der Triebwerk?
-const SPRIT       = 100;    // Wie viel Sprit hast du?
-const MAX_LANDE_TEMPO = 1.4; // Schneller aufsetzen = Bruchlandung
+const SPRIT       = D(150, 100, 70);    // Wie viel Sprit hast du?
+const MAX_LANDE_TEMPO = D(2, 1.4, 1); // Schneller aufsetzen = Bruchlandung
 // ------------------------------------
 const W = 400, H = 340;
 

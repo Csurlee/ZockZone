@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','mathScore'],['Zeit','mathTime']);
@@ -37,10 +38,10 @@ export function build(){
   }
   function nextQ(){
     const ops=['+','-','×'];
-    const op=ops[Math.floor(Math.random()*3)];
+    const op=ops[Math.floor(Math.random()*D(2, 3, 3))];   // Einfach: nur Plus und Minus
     let a,b;
-    if(op==='×'){ a=1+Math.floor(Math.random()*12); b=1+Math.floor(Math.random()*12); answer=a*b; }
-    else { a=1+Math.floor(Math.random()*20); b=1+Math.floor(Math.random()*20); answer = op==='+'? a+b : a-b; }
+    if(op==='×'){ a=1+Math.floor(Math.random()*D(10, 12, 15)); b=1+Math.floor(Math.random()*D(10, 12, 15)); answer=a*b; }
+    else { const max=D(10, 20, 50); a=1+Math.floor(Math.random()*max); b=1+Math.floor(Math.random()*max); if(op==='-' && D(true, false, false) && b>a) [a,b]=[b,a]; answer = op==='+'? a+b : a-b; }
     qEl.textContent = `${a} ${op} ${b} = ?`;
     input.value=''; input.focus();
   }

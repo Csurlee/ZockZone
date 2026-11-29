@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🏗️ STAPELTURM – lass den Block genau auf den Turm fallen. Was übersteht, wird abgeschnitten!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const START_BREITE = 160;  // Wie breit ist der erste Block?
-const START_TEMPO  = 2.4;  // Wie schnell bewegt sich der Block am Anfang?
-const PERFEKT      = 4;    // So viele Pixel daneben zählt noch als "Perfekt!"
+const START_TEMPO  = D(1.8, 2.4, 3.2);  // Wie schnell bewegt sich der Block am Anfang?
+const PERFEKT      = D(7, 4, 2);    // So viele Pixel daneben zählt noch als "Perfekt!"
 // ------------------------------------
 const W = 320, H = 460, BH = 24;
 

@@ -1,12 +1,14 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🏀 KORBWURF – zieh den Ball nach hinten wie eine Steinschleuder und lass los!
 // ---------- 🛠️ LUKI-ECKE ----------
-const WUERFE      = 10;    // Wie viele Würfe hast du?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const WUERFE      = D(15, 10, 7);    // Wie viele Würfe hast du?
 const SCHWERKRAFT = 0.35;  // Wie stark fällt der Ball?
 const WURFKRAFT   = 0.16;  // Wie stark wird der Ball geworfen?
 // ------------------------------------

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Du','ahP'],['CPU','ahC']);
@@ -45,8 +46,8 @@ export function build(){
     const dy=puck.y-cpu.y;
     const behind = puck.x > cpu.x - 5;   // Puck ist hinter/neben dem Computer
     if(puck.x>200 && !behind){
-      cpu.y+=Math.sign(dy)*Math.min(Math.abs(dy),3);
-      cpu.x+=((puck.x+40)-cpu.x)*0.06;          // dem Puck entgegen, aber von rechts kommend
+      cpu.y+=Math.sign(dy)*Math.min(Math.abs(dy),D(2, 3, 4.2));   // 🎚️ Wie schnell ist der Computer?
+      cpu.x+=((puck.x+40)-cpu.x)*D(0.04, 0.06, 0.085);          // dem Puck entgegen, aber von rechts kommend
     } else if(behind){
       cpu.x+=(385-cpu.x)*0.15;                  // zurück vors eigene Tor
       cpu.y+=((puck.y<130? puck.y+45 : puck.y-45)-cpu.y)*0.12;   // seitlich ausweichen statt einklemmen

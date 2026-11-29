@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🔺 ZAHLEN-PYRAMIDE – jeder Stein ist die Summe der beiden Steine darunter!
 // Fülle die leeren Steine aus. Klick einen leeren Stein an und tipp die Zahl ein.
 // ---------- 🛠️ LUKI-ECKE ----------
-const REIHEN  = 4;     // Wie hoch ist die Pyramide? (4 = leicht, 5 = schwer)
-const MAX_UNTEN = 12;  // Größte Zahl in der untersten Reihe
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const REIHEN  = D(3, 4, 5);     // Wie hoch ist die Pyramide? (4 = leicht, 5 = schwer)
+const MAX_UNTEN = D(8, 12, 20);  // Größte Zahl in der untersten Reihe
 // ------------------------------------
 
 export function build(){

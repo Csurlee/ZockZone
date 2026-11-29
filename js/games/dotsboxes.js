@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -62,9 +63,10 @@ export function build(){
     if(done) return;
     const lines = allLines();
     // 1. Ein Kästchen schließen, wenn möglich
-    let pick = lines.find(l => boxesOf(l).some(([r, c]) => sides(r, c) === 3));
+    // 🎚️ Einfach: der Computer übersieht manchmal ein Kästchen
+    let pick = Math.random() < D(0.5, 0, 0) ? null : lines.find(l => boxesOf(l).some(([r, c]) => sides(r, c) === 3));
     // 2. Sonst einen Strich, der dem Gegner kein Kästchen schenkt
-    if(!pick){ const safe = lines.filter(l => boxesOf(l).every(([r, c]) => sides(r, c) < 2)); if(safe.length) pick = safe[Math.floor(Math.random() * safe.length)]; }
+    if(!pick && Math.random() >= D(0.4, 0, 0)){ const safe = lines.filter(l => boxesOf(l).every(([r, c]) => sides(r, c) < 2)); if(safe.length) pick = safe[Math.floor(Math.random() * safe.length)]; }
     // 3. Sonst irgendeinen
     if(!pick) pick = lines[Math.floor(Math.random() * lines.length)];
     busy = false;

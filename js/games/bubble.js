@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','bubScore'],['Leben','bubLives']);
@@ -15,14 +16,14 @@ export function build(){
   const NAMES={'#DC2626':'Rot','#2563EB':'Blau','#16A34A':'Grün','#F59E0B':'Gelb'};
   let bubbles, score, lives, target, spawnId, loopId;
   function start(){
-    bubbles=[]; score=0; lives=3;
+    bubbles=[]; score=0; lives=D(5, 3, 2);
     document.getElementById('bubScore').textContent=0;
     document.getElementById('bubLives').textContent=lives;
     setTarget();
     over.classList.remove('show');
     if(spawnId) clearInterval(spawnId);
     if(loopId) cancelAnimationFrame(loopId);
-    spawnId=setInterval(()=> bubbles.push({x:20+Math.random()*300,y:390,r:18,c:COLORS[Math.floor(Math.random()*4)],vy:1+Math.random()*1.2}), 550);
+    spawnId=setInterval(()=> bubbles.push({x:20+Math.random()*300,y:390,r:18,c:COLORS[Math.floor(Math.random()*4)],vy:(1+Math.random()*1.2)*D(0.75, 1, 1.3)}), 550);
     loop();
   }
   function setTarget(){ target=COLORS[Math.floor(Math.random()*COLORS.length)]; targetEl.innerHTML=`Ziel: <span style="color:${target}">${NAMES[target]}</span>`; }

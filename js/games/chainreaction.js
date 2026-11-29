@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,7 +8,8 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 💥 KETTENREAKTION – du hast nur EINEN Klick! Er macht eine Explosion. Jeder Punkt, der sie berührt,
 // explodiert auch. Schaffst du genug Punkte für das nächste Level?
 // ---------- 🛠️ LUKI-ECKE ----------
-const EXPLOSION_GROESSE = 32;   // Wie groß wird eine Explosion?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const EXPLOSION_GROESSE = D(40, 32, 26);   // Wie groß wird eine Explosion?
 const EXPLOSION_DAUER   = 70;   // Wie lange bleibt sie (in Bildern)?
 // ------------------------------------
 const W = 380, H = 380;

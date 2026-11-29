@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🔢 ZAHLEN-SPRINT – tipp die Zahlen von 1 bis 25 so schnell wie möglich der Reihe nach an!
 // ---------- 🛠️ LUKI-ECKE ----------
-const BIS = 25;          // Bis zu welcher Zahl?
-const STRAFE = 2;        // Sekunden Strafe für einen falschen Klick
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const BIS = D(16, 25, 30);          // Bis zu welcher Zahl?
+const STRAFE = D(1, 2, 3);        // Sekunden Strafe für einen falschen Klick
 // ------------------------------------
 const W = 360, H = 360;
 

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -45,8 +46,8 @@ export function build(){
   }
   function loop(){
     if(!running) return;
-    if(phase === 'pos'){ posT += 0.04; ball.x = (LANE_L + LANE_R) / 2 + Math.sin(posT) * ((LANE_R - LANE_L) / 2 - BR - 4); }
-    if(phase === 'aim'){ angT += 0.06; }
+    if(phase === 'pos'){ posT += D(0.028, 0.04, 0.06); ball.x = (LANE_L + LANE_R) / 2 + Math.sin(posT) * ((LANE_R - LANE_L) / 2 - BR - 4); }
+    if(phase === 'aim'){ angT += D(0.04, 0.06, 0.09); }   // 🎚️ Wie schnell pendelt der Zielpfeil?
     if(phase === 'roll' || phase === 'settle'){
       if(ball.rolling){ ball.x += ball.vx; ball.y += ball.vy; if(ball.x < LANE_L + BR || ball.x > LANE_R - BR){ ball.vx = 0; ball.vy *= 0.97; ball.x = Math.max(LANE_L + BR, Math.min(LANE_R - BR, ball.x)); } }
       // Kugel trifft Pins

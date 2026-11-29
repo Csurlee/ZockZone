@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,9 +8,10 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🔐 CODEKNACKER – der Computer hat einen geheimen Code aus 4 Farben. Knack ihn!
 // ⚫ = richtige Farbe am richtigen Platz, ⚪ = richtige Farbe, aber falscher Platz.
 // ---------- 🛠️ LUKI-ECKE ----------
-const LAENGE   = 4;    // Wie lang ist der Code?
-const VERSUCHE = 10;   // Wie viele Versuche hast du?
-const DOPPELT  = false; // Dürfen Farben doppelt vorkommen? (true = schwerer)
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LAENGE   = D(3, 4, 5);    // Wie lang ist der Code?
+const VERSUCHE = D(12, 10, 8);   // Wie viele Versuche hast du?
+const DOPPELT  = D(false, false, true); // Dürfen Farben doppelt vorkommen? (true = schwerer)
 // ------------------------------------
 const COLORS = ['#EF4444', '#F59E0B', '#22C55E', '#3B82F6', '#A855F7', '#EC4899'];
 

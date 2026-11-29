@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','strScore'],['Zeit','strTime']);
@@ -11,7 +12,8 @@ export function build(){
   wrap.append(wordEl);
   playerBody.append(scoreEl, wrap, btnRow, mkHint('Klicke die FARBE, in der das Wort geschrieben ist — nicht das Wort selbst.'));
   const over=overMsg(wrap,'',start);
-  const COLORS=[['ROT','#DC2626'],['BLAU','#2563EB'],['GRÜN','#16A34A'],['GELB','#F59E0B'],['LILA','#7C3AED']];
+  const COLORS=[['ROT','#DC2626'],['BLAU','#2563EB'],['GRÜN','#16A34A'],['GELB','#F59E0B'],['LILA','#7C3AED']].slice(0, D(3, 5, 5));   // Einfach: nur 3 Farben
+  const STRAFE=D(0, 0, 2);   // Schwer: falsche Farbe kostet 2 Sekunden
   let score, timeLeft, timerId, correctColor;
   function start(){
     score=0; timeLeft=30;
@@ -39,7 +41,7 @@ export function build(){
     wordEl.style.color=color[1];
     correctColor=color[1];
   }
-  function check(hexc){ if(hexc!==correctColor) sfx.wrong();
+  function check(hexc){ if(hexc!==correctColor){ sfx.wrong(); if(STRAFE && timeLeft>0){ timeLeft=Math.max(1,timeLeft-STRAFE); document.getElementById('strTime').textContent=timeLeft; } }
     if(timeLeft<=0) return;
     if(hexc===correctColor){ sfx.correct(); score++; document.getElementById('strScore').textContent=score; }
     nextWord();

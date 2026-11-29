@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','frtScore'],['Leben','frtLives']);
@@ -12,16 +13,16 @@ export function build(){
   const FRUITS=['🍎','🍋','🍇','🍉','🍓'];
   let items, score, lives, spawnId, loopId;
   function start(){
-    items=[]; score=0; lives=3;
+    items=[]; score=0; lives=D(5, 3, 2);
     document.getElementById('frtScore').textContent=0;
     document.getElementById('frtLives').textContent=lives;
     over.classList.remove('show');
     if(spawnId) clearInterval(spawnId);
     if(loopId) cancelAnimationFrame(loopId);
     spawnId=setInterval(()=>{
-      const isBomb=Math.random()<0.2;
+      const isBomb=Math.random()<D(0.1, 0.2, 0.3);
       items.push({x:30+Math.random()*280, y:-20, vy:2+Math.random()*1.5, icon:isBomb?'💣':FRUITS[Math.floor(Math.random()*FRUITS.length)], bomb:isBomb});
-    }, 700);
+    }, D(850, 700, 560));
     loop();
   }
   function loop(){

@@ -1,5 +1,8 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
+
+const ZUEGE=D(28, 20, 14);   // 🎚️ So viele Züge hast du
 
 export function build(){
   const scoreEl=hud(['Punkte','m3Score'],['Züge','m3Moves']);
@@ -7,7 +10,7 @@ export function build(){
   const gridDiv=document.createElement('div');
   gridDiv.style.cssText='display:grid; grid-template-columns:repeat(6,48px); grid-gap:4px;';
   wrap.appendChild(gridDiv);
-  playerBody.append(scoreEl, wrap, mkHint('Tausche zwei benachbarte Steine, um 3 gleiche in einer Reihe zu bilden. 20 Züge.'));
+  playerBody.append(scoreEl, wrap, mkHint(`Tausche zwei benachbarte Steine, um 3 gleiche in einer Reihe zu bilden. ${ZUEGE} Züge.`));
   const over=overMsg(wrap,'',start);
   const COLORS=['#DC2626','#2563EB','#16A34A','#F59E0B','#A855F7'];
   const N=6;
@@ -33,7 +36,7 @@ export function build(){
   function start(){
     grid=Array.from({length:N},()=>Array.from({length:N},()=>Math.floor(Math.random()*COLORS.length)));
     removeInitialMatches();
-    score=0; moves=20; selected=null;
+    score=0; moves=ZUEGE; selected=null;
     document.getElementById('m3Score').textContent=0;
     document.getElementById('m3Moves').textContent=moves;
     over.classList.remove('show');

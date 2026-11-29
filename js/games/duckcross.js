@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🦆 ENTEN-ÜBERQUERUNG – bring die Entenküken heil über die Straße und den Fluss nach Hause!
 // Auf der Straße: Autos ausweichen. Im Fluss: nur auf Baumstämmen und Seerosen stehen!
 // ---------- 🛠️ LUKI-ECKE ----------
-const LEBEN = 3;
-const TEMPO = 1.0;   // Wie schnell ist der Verkehr? (1.5 = Rushhour!)
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const LEBEN = D(5, 3, 2);
+const TEMPO = D(0.75, 1.0, 1.35);   // Wie schnell ist der Verkehr? (1.5 = Rushhour!)
 // ------------------------------------
 const COLS = 11, ROWS = 11, C = 34, W = COLS * C, H = ROWS * C;
 // Reihen von oben: 0 = Ziel, 1–4 = Fluss, 5 = Wiese, 6–9 = Straße, 10 = Start

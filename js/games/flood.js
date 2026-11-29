@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -8,8 +9,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // Du startest oben links. Wähle eine Farbe: Dein Bereich nimmt sie an und schluckt alle
 // angrenzenden Felder mit dieser Farbe. Schaffst du es in wenigen Zügen?
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const GROESSE = 12;   // 12 × 12 Felder
-const ZUEGE   = 22;   // So viele Züge hast du
+const ZUEGE   = D(28, 22, 19);   // So viele Züge hast du
 // ------------------------------------
 const COLORS = ['#EF4444', '#F59E0B', '#22C55E', '#3B82F6', '#A855F7', '#EC4899'];
 const S = 336;

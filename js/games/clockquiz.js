@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🕐 UHRZEIT-PROFI – wie spät ist es? Lies die Uhr ab und wähl die richtige Zeit!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const FRAGEN     = 12;    // Wie viele Uhren pro Runde?
-const SCHRITT    = 5;     // Minuten in 5er-Schritten (1 = schwer, 15 = leicht)
-const ZEIT_PRO_UHR = 10;  // Sekunden pro Uhr
+const SCHRITT    = D(15, 5, 1);     // Minuten in 5er-Schritten (1 = schwer, 15 = leicht)
+const ZEIT_PRO_UHR = D(15, 10, 6);  // Sekunden pro Uhr
 // ------------------------------------
 const S = 240;
 

@@ -1,12 +1,14 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🔵 FLIPPER – halt den Ball mit den Flippern im Spiel und triff die Bumper für Punkte!
 // ---------- 🛠️ LUKI-ECKE ----------
-const BAELLE      = 3;      // Wie viele Bälle hast du?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const BAELLE      = D(5, 3, 2);      // Wie viele Bälle hast du?
 const SCHWERKRAFT = 0.18;
 const FLIPPER_KRAFT = 14;   // Wie fest schlagen die Flipper?
 // ------------------------------------

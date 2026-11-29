@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Züge','memMoves'], ['Paare','memPairs']);
@@ -9,14 +10,14 @@ export function build(){
   wrap.appendChild(gridDiv);
   playerBody.append(scoreEl, wrap, mkHint('Finde alle Paare mit möglichst wenigen Zügen.'));
   const over = overMsg(wrap, 'Geschafft!', start);
-  const icons = ['🍎','🍋','🍇','🍓','🍒','🍑','🥝','🍉'];
+  const icons = ['🍎','🍋','🍇','🍓','🍒','🍑','🥝','🍉','🍍','🥥'].slice(0, D(6, 8, 10));   // So viele Paare
   let cards, flipped, matched, moves;
 
   function start(){
     cards = [...icons, ...icons].sort(()=>Math.random()-0.5);
     flipped=[]; matched=[]; moves=0;
     document.getElementById('memMoves').textContent=0;
-    document.getElementById('memPairs').textContent='0/8';
+    document.getElementById('memPairs').textContent='0/'+icons.length;
     over.classList.remove('show');
     render();
   }
@@ -39,7 +40,7 @@ export function build(){
       const [a,b] = flipped;
       if(cards[a]===cards[b]){
         sfx.match(); matched.push(a,b); flipped=[];
-        document.getElementById('memPairs').textContent = (matched.length/2)+'/8';
+        document.getElementById('memPairs').textContent = (matched.length/2)+'/'+icons.length;
         render();
         if(matched.length===cards.length){ sfx.win(); over.classList.add('show'); }
       } else {

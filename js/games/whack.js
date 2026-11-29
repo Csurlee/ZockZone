@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Punkte','whackScore'], ['Zeit','whackTime']);
@@ -19,7 +20,7 @@ export function build(){
     render();
     if(spawnId) clearInterval(spawnId);
     if(timerId) clearInterval(timerId);
-    spawnId = setInterval(spawn, 800);
+    spawnId = setInterval(spawn, D(1000, 800, 600));
     timerId = setInterval(()=>{
       time--; document.getElementById('whackTime').textContent=time;
       if(time<=0){ clearInterval(spawnId); clearInterval(timerId); over.classList.add('show'); }
@@ -28,7 +29,7 @@ export function build(){
   function spawn(){
     activeIdx = Math.floor(Math.random()*9);
     render();
-    setTimeout(()=>{ if(activeIdx!==-1){ activeIdx=-1; render(); } }, 650);
+    setTimeout(()=>{ if(activeIdx!==-1){ activeIdx=-1; render(); } }, D(950, 650, 450));
   }
   function render(){
     gridDiv.innerHTML='';

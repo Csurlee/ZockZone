@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Punkte','g48Score'], ['Bestwert','g48Best']);
@@ -26,7 +27,7 @@ export function build(){
     board.forEach((row,r)=>row.forEach((v,c)=>{if(v===0) empties.push([r,c]);}));
     if(!empties.length) return;
     const [r,c] = empties[Math.floor(Math.random()*empties.length)];
-    board[r][c] = Math.random()<0.9?2:4;
+    board[r][c] = Math.random()<D(0.75, 0.9, 0.97)?2:4;   // 🎚️ Einfach: öfter eine 4
   }
   function render(){
     gridDiv.innerHTML='';

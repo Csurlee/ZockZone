@@ -1,14 +1,16 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // ✖️ EINMALEINS-RENNEN – jede richtige Antwort bringt dein Auto nach vorne. Schlag das Computer-Auto!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const BIS        = 10;    // Einmaleins bis zu welcher Zahl? (10 = kleines Einmaleins)
 const ZIEL       = 15;    // So viele richtige Antworten bis zum Ziel
-const CPU_TEMPO  = 3.2;   // Sekunden pro Schritt für das Computer-Auto (kleiner = schwerer)
+const CPU_TEMPO  = D(4.5, 3.2, 2.2);   // Sekunden pro Schritt für das Computer-Auto (kleiner = schwerer)
 // ------------------------------------
 const W = 380, H = 150;
 

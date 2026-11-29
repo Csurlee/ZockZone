@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','drtScore'],['Wurf','drtThrow']);
@@ -18,7 +19,7 @@ export function build(){
     if(loopId) cancelAnimationFrame(loopId);
     loop();
   }
-  function loop(){ angle+=0.06; draw(); loopId=requestAnimationFrame(loop); }
+  function loop(){ angle+=D(0.04, 0.06, 0.09); draw(); loopId=requestAnimationFrame(loop); }
   function draw(){
     ctx.fillStyle='#0F0B1C'; ctx.fillRect(0,0,300,300);
     const cx=150,cy=150;

@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Punkte','rhyScore'],['Combo','rhyCombo']);
@@ -13,7 +14,7 @@ export function build(){
   const over=overMsg(wrap,'',start);
   let pos, dir, score, combo, round, speed, loopId;
   function start(){
-    pos=0; dir=1; score=0; combo=0; round=0; speed=3;
+    pos=0; dir=1; score=0; combo=0; round=0; speed=D(2, 3, 4.5);
     document.getElementById('rhyScore').textContent=0;
     document.getElementById('rhyCombo').textContent=0;
     over.classList.remove('show');

@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🎣 ANGELGLÜCK – fahr mit dem Boot und lass den Haken runter. Je tiefer, desto wertvoller die Fische!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const SPIELZEIT = 60;   // Sekunden
-const HAKEN_TEMPO = 4;  // Wie schnell geht der Haken runter/rauf?
+const HAKEN_TEMPO = D(5, 4, 3.2);  // Wie schnell geht der Haken runter/rauf?
 // ------------------------------------
 const W = 380, H = 420, WATER = 90;
 const TYPES = [

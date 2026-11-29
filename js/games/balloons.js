@@ -1,13 +1,15 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🎈 BALLON-JAGD – lass die Ballons platzen, bevor sie wegfliegen!
 // ---------- 🛠️ LUKI-ECKE ----------
-const SPIELZEIT    = 45;   // Sekunden pro Runde
-const MAX_VERPASST = 10;   // Nach so vielen entwischten Ballons ist Schluss
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const SPIELZEIT    = D(60, 45, 35);   // Sekunden pro Runde
+const MAX_VERPASST = D(15, 10, 6);   // Nach so vielen entwischten Ballons ist Schluss
 // ------------------------------------
 const W = 360, H = 440;
 const COLORS = ['#EF4444', '#F59E0B', '#22C55E', '#3B82F6', '#A855F7', '#EC4899', '#14B8A6'];

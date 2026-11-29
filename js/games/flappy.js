@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Punkte','flapScore'], ['Rekord','flapBest']);
@@ -11,6 +12,7 @@ export function build(){
   const ctx = canvas.getContext('2d');
   const over = overMsg(wrap, 'Abgestürzt!', start);
   let bird, pipes, score, best=0, alive, gravity, loopId, frame;
+  const GAP=D(88, 70, 60);   // 🎚️ Halbe Höhe der Lücke zwischen den Röhren
 
   function start(){
     bird = {x:70, y:200, vy:0};
@@ -35,7 +37,7 @@ export function build(){
     pipes.forEach(p=>{
       if(!p.passed && p.x+24<bird.x){ p.passed=true; sfx.coin(); score++; document.getElementById('flapScore').textContent=score; }
       if(bird.x+14>p.x && bird.x-14<p.x+48){
-        if(bird.y-14<p.gapY-70 || bird.y+14>p.gapY+70){ die(); }
+        if(bird.y-14<p.gapY-GAP || bird.y+14>p.gapY+GAP){ die(); }
       }
     });
     if(bird.y>480-14 || bird.y<14) die();
@@ -53,8 +55,8 @@ export function build(){
     ctx.fillStyle='#0F0B1C'; ctx.fillRect(0,0,360,480);
     ctx.fillStyle='#2563EB';
     pipes.forEach(p=>{
-      ctx.fillRect(p.x, 0, 48, p.gapY-70);
-      ctx.fillRect(p.x, p.gapY+70, 48, 480-(p.gapY+70));
+      ctx.fillRect(p.x, 0, 48, p.gapY-GAP);
+      ctx.fillRect(p.x, p.gapY+GAP, 48, 480-(p.gapY+GAP));
     });
     ctx.fillStyle='#C6FF3D';
     ctx.fillRect(bird.x-14, bird.y-14, 28, 28);

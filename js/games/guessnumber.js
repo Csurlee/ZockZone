@@ -1,5 +1,8 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, mkButton, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
+
+const MAXZAHL = D(50, 100, 200);   // Bis zu welcher Zahl wird geraten?
 
 export function build(){
   const scoreEl=hud(['Versuche','gnTries']);
@@ -13,13 +16,13 @@ export function build(){
   const submitBtn=mkButton('Raten');
   inputRow.append(input, submitBtn);
   wrap.appendChild(msgEl);
-  playerBody.append(scoreEl, wrap, inputRow, mkHint('Errate die Zahl zwischen 1 und 100. Du bekommst Hinweise: höher oder niedriger.'));
+  playerBody.append(scoreEl, wrap, inputRow, mkHint(`Errate die Zahl zwischen 1 und ${MAXZAHL}. Du bekommst Hinweise: höher oder niedriger.`));
   const over=overMsg(wrap,'',start);
   let target, tries;
   function start(){
-    target=1+Math.floor(Math.random()*100); tries=0;
+    target=1+Math.floor(Math.random()*MAXZAHL); tries=0;
     document.getElementById('gnTries').textContent=0;
-    msgEl.textContent='Tippe eine Zahl zwischen 1 und 100.';
+    msgEl.textContent=`Tippe eine Zahl zwischen 1 und ${MAXZAHL}.`;
     over.classList.remove('show');
     input.disabled=false; submitBtn.disabled=false; input.value='';
   }

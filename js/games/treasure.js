@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,8 +8,9 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🗺️ SCHATZSUCHE – irgendwo auf der Insel ist ein Schatz vergraben! Grab ein Loch und du erfährst,
 // ob du heiß 🔥 oder kalt 🧊 bist. Findest du ihn, bevor die Schaufeln alle sind?
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const GROESSE  = 10;   // 10 × 10 Felder
-const SCHAUFELN = 8;   // Wie oft darfst du graben?
+const SCHAUFELN = D(11, 8, 6);   // Wie oft darfst du graben?
 // ------------------------------------
 const S = 360, C = S / GROESSE;
 

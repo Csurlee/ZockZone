@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Runde','simRound']);
@@ -36,8 +37,8 @@ export function build(){
     const simonSounds=[sfx.simonA,sfx.simonB,sfx.simonC,sfx.simonD]; simonSounds[idx](); cells[idx].style.opacity='1';
     setTimeout(()=>{
       cells[idx].style.opacity='0.55';
-      setTimeout(()=>playSeq(i+1), 220);
-    }, 420);
+      setTimeout(()=>playSeq(i+1), D(320, 220, 140));
+    }, D(620, 420, 290));
   }
   cells.forEach((cell,idx)=>{
     cell.onclick=()=>{

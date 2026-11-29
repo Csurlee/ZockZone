@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['Züge','loMoves']);
@@ -13,7 +14,7 @@ export function build(){
   let grid, moves;
   function start(){
     grid=Array.from({length:N},()=>Array(N).fill(false));
-    for(let i=0;i<15;i++) toggle(Math.floor(Math.random()*N), Math.floor(Math.random()*N), false);
+    for(let i=0;i<D(5, 15, 25);i++) toggle(Math.floor(Math.random()*N), Math.floor(Math.random()*N), false);
     moves=0;
     document.getElementById('loMoves').textContent=0;
     over.classList.remove('show');

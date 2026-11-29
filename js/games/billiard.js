@@ -1,4 +1,5 @@
 import { sfx } from '../sfx.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 const playerBody = document.getElementById('playerBody');
 const overMsg = (...a) => window.zzOverMsg(...a);
 
@@ -316,7 +317,7 @@ export function build() {
         const score = 1000/td - cd*.4 + Math.random()*15;
         if (score>bestScore) {
           bestScore=score;
-          bestAngle=Math.atan2(cdy,cdx)+(Math.random()-.5)*.12;
+          bestAngle=Math.atan2(cdy,cdx)+(Math.random()-.5)*D(.45, .12, .03);   // 🎚️ Wie genau zielt der Computer?
           bestPower=Math.min(cd*.07+4, 15);
         }
       }

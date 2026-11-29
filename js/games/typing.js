@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl=hud(['WPM','typWpm'],['Fehler','typErr']);
@@ -12,12 +13,21 @@ export function build(){
   wrap.append(textEl, input);
   playerBody.append(scoreEl, wrap, mkHint('Tippe den Text so schnell und genau wie möglich ab.'));
   const over=overMsg(wrap,'',start);
-  const TEXTS=[
+  const TEXTS=D([
+    'Ich spiele gern.',
+    'Die Katze schläft.',
+    'Heute ist ein guter Tag.',
+    'Mein Hund kann rennen.',
+  ], [
     'Der schnelle braune Fuchs springt über den faulen Hund.',
     'Programmieren macht Spaß wenn der Code endlich funktioniert.',
     'Ein guter Kaffee am Morgen macht den ganzen Tag besser.',
     'Die Sonne scheint und die Voegel singen im Garten.',
-  ];
+  ], [
+    'Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.',
+    'Wer im Glashaus sitzt, sollte nicht mit Steinen werfen, sagt Oma immer.',
+    'Mit 3 Joysticks, 2 Konsolen und 1 Pizza wird der Spieleabend perfekt!',
+  ]);   // 🎚️ Einfach: kurze Sätze · Schwer: lang mit Zahlen und Satzzeichen
   let text, startTime, done;
   function start(){
     text=TEXTS[Math.floor(Math.random()*TEXTS.length)];

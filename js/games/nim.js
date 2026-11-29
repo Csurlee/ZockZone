@@ -32,6 +32,7 @@ export function build(){
     });
   }
   function take(n){
+    if(n>sticks) return;   // nicht mehr nehmen als da sind
     sticks-=n;
     render();
     if(sticks<=0){

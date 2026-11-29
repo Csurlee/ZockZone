@@ -1,12 +1,14 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // ☁️ WOLKENHÜPFER – spring von Wolke zu Wolke immer höher!
 // ---------- 🛠️ LUKI-ECKE ----------
-const SPRUNGKRAFT = 11;    // Wie hoch springt die Figur?
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const SPRUNGKRAFT = D(12, 11, 10.3);    // Wie hoch springt die Figur?
 const SCHWERKRAFT = 0.4;   // Wie schnell fällt sie wieder?
 const LAUFTEMPO   = 6;     // Wie schnell läuft sie nach links/rechts?
 // ------------------------------------

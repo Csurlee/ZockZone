@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
@@ -7,9 +8,10 @@ const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? 
 // 🐝 BIENENFLUG – flieg zu den Blumen, sammle Nektar und bring ihn zum Bienenstock!
 // Je mehr Nektar du auf einmal trägst, desto langsamer wirst du. Pass auf die Spinnen auf!
 // ---------- 🛠️ LUKI-ECKE ----------
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
 const SPIELZEIT = 90;    // Sekunden
 const MAX_NEKTAR = 5;    // So viel kann die Biene tragen
-const SPINNEN = 3;
+const SPINNEN = D(1, 3, 5);
 // ------------------------------------
 const W = 400, H = 360, HIVE = { x: 40, y: 40 };
 

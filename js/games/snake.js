@@ -1,5 +1,6 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 export function build(){
   const scoreEl = hud(['Punkte','snakeScore']);
@@ -20,7 +21,7 @@ export function build(){
     document.getElementById('snakeScore').textContent = score;
     over.classList.remove('show');
     if(loopId) clearInterval(loopId);
-    loopId = setInterval(tick, 100);
+    loopId = setInterval(tick, D(140, 100, 70));   // 🎚️ Millisekunden pro Schritt (kleiner = schneller)
   }
   function randFood(){
     let p;

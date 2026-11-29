@@ -1,12 +1,14 @@
 import { sfx } from '../sfx.js';
 import { hud, overMsg, mkHint, addLeaderboardUI, playerBody } from '../core.js';
+import { D } from '../diff.js';   // 🎚️ D(einfach, mittel, schwer)
 
 // Texte auf Deutsch oder Englisch (je nach Spracheinstellung der ZockZone)
 const L = (de, en) => { try { return localStorage.getItem('zz_lang') === 'en' ? en : de; } catch { return de; } };
 
 // 🥫 DOSENWERFEN – wirf den Ball auf die Dosentürme! Alle Dosen runter = nächstes Level.
 // ---------- 🛠️ LUKI-ECKE ----------
-const BAELLE_PRO_LEVEL = 3;   // So viele Bälle pro Level
+// 🎚️ D(einfach, mittel, schwer) – je nach gewählter Stufe
+const BAELLE_PRO_LEVEL = D(5, 3, 2);   // So viele Bälle pro Level
 const WURFKRAFT = 0.17;       // Wie fest wird geworfen?
 const SCHWERKRAFT = 0.3;
 // ------------------------------------
