@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import { t, getLang } from './i18n.js?v=20261129e';
-import { GAMES } from './games-list.js?v=20261123f';
+import { GAMES } from './games-list.js?v=20261129g';
 import { makeHD } from './hd.js?v=20261122r';
 import { getDiff, setDiff } from './diff.js';
 import { countGame, mergeAccountStats, checkBadges } from './badges.js?v=20261129e';
@@ -194,6 +194,7 @@ window.addEventListener('zz:lang-changed', () => renderGrid());
 
 function thumbBg(id){
   const map = {
+    bridge:'linear-gradient(135deg,#7C3AED,#78350F)',
     domino:'linear-gradient(135deg,#14532D,#F8FAFC)',
     pumpdare:'linear-gradient(135deg,#EF4444,#1E1B4B)',
     conveyor:'linear-gradient(135deg,#374151,#F59E0B)',
@@ -433,6 +434,7 @@ const builders = {
   ski: './games/ski.js?v=20261129f',
   towerdefense: './games/towerdefense.js?v=20261129f',
   bowling: './games/bowling.js?v=20261129f',
+  bridge: './games/bridge.js?v=20261129g',
   codebreaker: './games/codebreaker.js?v=20261129f',
   timesrace: './games/timesrace.js?v=20261129f',
   clockquiz: './games/clockquiz.js?v=20261129f',
