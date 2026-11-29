@@ -10,9 +10,11 @@ const validGame = id => GAMES.some(g => g.id === id);
 const STATS_KEY = 'zz_stats', SEEN_KEY = 'zz_badges_seen';
 const dayStr = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
+// 🛠️ LUKI-ECKE: Streak-Freeze 🧊 – alle FREEZE_EVERY Tage am Stück gibt es einen, höchstens FREEZE_MAX
+const FREEZE_EVERY = 7, FREEZE_MAX = 2;
 
 // ---------- Statistik ----------
-function emptyStats(){ return { played: {}, days: [], flags: {}, rated: [], best: { dayStarts: 0, dayGames: 0 }, today: { d: '', n: 0, ids: [] } }; }
+function emptyStats(){ return { played: {}, days: [], flags: {}, rated: [], best: { dayStarts: 0, dayGames: 0 }, today: { d: '', n: 0, ids: [] }, frozen: [], freezes: 0, freezeAward: '' }; }
 function cleanStats(o){
   const s = emptyStats();
   if(!o || typeof o !== 'object') return s;
@@ -21,6 +23,9 @@ function cleanStats(o){
   if(o.flags && typeof o.flags === 'object') for(const k of Object.keys(o.flags)) if(o.flags[k] === true) s.flags[k] = true;
   if(Array.isArray(o.rated)) s.rated = o.rated.filter(validGame);
   if(o.best) s.best = { dayStarts: o.best.dayStarts | 0, dayGames: o.best.dayGames | 0 };
+  if(Array.isArray(o.frozen)) s.frozen = o.frozen.filter(isDay);
+  s.freezes = Math.max(0, Math.min(FREEZE_MAX, o.freezes | 0));
+  if(isDay(o.freezeAward)) s.freezeAward = o.freezeAward;
   if(o.today && isDay(o.today.d)) s.today = { d: o.today.d, n: o.today.n | 0, ids: Array.isArray(o.today.ids) ? o.today.ids.filter(validGame) : [] };
   return s;
 }
@@ -30,6 +35,7 @@ let syncTimer = null, statsLoggedIn = false;
 function saveStats(syncToAccount = true){
   stats.days = [...new Set(stats.days)].sort().slice(-400);
   stats.rated = [...new Set(stats.rated)];
+  stats.frozen = [...new Set(stats.frozen)].sort().slice(-400);
   try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
   if(syncToAccount && window.zzSyncMeta){ clearTimeout(syncTimer); syncTimer = setTimeout(() => window.zzSyncMeta({ stats }), 3000); }
 }
@@ -47,6 +53,20 @@ function longestStreak(days){
 export function countGame(id){
   if(!validGame(id)) return;
   const now = new Date(), d = dayStr(now), h = now.getHours();
+  const firstToday = !stats.days.includes(d);
+  let usedFreeze = 0, gotFreeze = false;
+  if(firstToday){
+    // 🧊 Verpasste Tage seit dem letzten Spieltag mit Freezes retten (wenn genug da sind)
+    const all = [...new Set([...stats.days, ...stats.frozen])].filter(x => x < d).sort();
+    const last = all[all.length - 1];
+    if(last){
+      const missed = Math.round((new Date(d + 'T12:00:00') - new Date(last + 'T12:00:00')) / 86400000) - 1;
+      if(missed > 0 && missed <= stats.freezes){
+        for(let i = 1; i <= missed; i++){ const x = new Date(last + 'T12:00:00'); x.setDate(x.getDate() + i); stats.frozen.push(dayStr(x)); }
+        stats.freezes -= missed; usedFreeze = missed;
+      }
+    }
+  }
   stats.played[id] = (stats.played[id] || 0) + 1;
   stats.days.push(d);
   if(stats.today.d !== d) stats.today = { d, n: 0, ids: [] };
@@ -58,8 +78,39 @@ export function countGame(id){
   if(h >= 5 && h < 8) stats.flags.early = true;
   if(h === 12) stats.flags.noon = true;
   if(getLang() === 'en') stats.flags.en = true;
+  if(firstToday){
+    const streak = currentStreak();
+    if(streak > 0 && streak % FREEZE_EVERY === 0 && stats.freezeAward !== d && stats.freezes < FREEZE_MAX){ stats.freezes++; stats.freezeAward = d; gotFreeze = true; }
+    setTimeout(() => window.zzOnStreakDay?.({ streak, usedFreeze, gotFreeze }), 400);
+  }
   saveStats(); checkBadges();
+  window.zzRenderStreak?.();
 }
+
+// ---------- 🔥 SERIE (wie bei Duolingo) ----------
+// Serie = wie viele Tage hintereinander du gespielt hast (bis heute oder gestern). Freeze-Tage 🧊 zählen mit.
+function streakSet(){ return new Set([...stats.days, ...stats.frozen]); }
+function currentStreak(){
+  const set = streakSet(), x = new Date(); x.setHours(12, 0, 0, 0);
+  if(!set.has(dayStr(x))) x.setDate(x.getDate() - 1);      // heute noch nicht gespielt → ab gestern zählen
+  let skip = stats.freezes;                                 // verpasste Tage, die ein Freeze 🧊 gleich retten wird
+  while(!set.has(dayStr(x)) && skip > 0){ x.setDate(x.getDate() - 1); skip--; }
+  let n = 0; while(set.has(dayStr(x))){ n++; x.setDate(x.getDate() - 1); }
+  return n;
+}
+window.zzStreakInfo = () => {
+  const set = streakSet(), real = new Set(stats.days), frozen = new Set(stats.frozen);
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const week = [];
+  for(let i = 0; i < 7; i++){
+    const x = new Date(monday); x.setDate(monday.getDate() + i); const ds = dayStr(x);
+    week.push({ d: ds, played: real.has(ds), frozen: frozen.has(ds) && !real.has(ds), isToday: ds === dayStr(today), future: x > today });
+  }
+  const streak = currentStreak();
+  const broken = streak === 0 && set.size > 0;   // früher gespielt, aber die Serie ist gerissen
+  return { streak, playedToday: real.has(dayStr(today)), longest: longestStreak([...set]), freezes: stats.freezes, freezeMax: FREEZE_MAX, freezeEvery: FREEZE_EVERY, week, broken };
+};
 // Kleine Ereignisse: 'fs' (Vollbild), 'report' (Problem gemeldet)
 window.zzStatFlag = (k) => { if(stats.flags[k]) return; stats.flags[k] = true; saveStats(); checkBadges(); };
 window.zzStatRated = (id) => { if(!validGame(id) || stats.rated.includes(id)) return; stats.rated.push(id); saveStats(); checkBadges(); };
@@ -73,6 +124,9 @@ export function mergeAccountStats(){
     stats.days = stats.days.concat(r.days);
     Object.assign(stats.flags, r.flags);
     stats.rated = stats.rated.concat(r.rated);
+    stats.frozen = stats.frozen.concat(r.frozen);
+    stats.freezes = Math.max(stats.freezes, r.freezes);
+    if(r.freezeAward > stats.freezeAward) stats.freezeAward = r.freezeAward;
     stats.best.dayStarts = Math.max(stats.best.dayStarts, r.best.dayStarts);
     stats.best.dayGames = Math.max(stats.best.dayGames, r.best.dayGames);
     saveStats(true); checkBadges({ member: 1 });
@@ -81,7 +135,7 @@ export function mergeAccountStats(){
     try { localStorage.removeItem(SEEN_KEY); } catch {}
   }
   statsLoggedIn = loggedIn;
-  renderBadgeHeader();
+  renderBadgeHeader(); window.zzRenderStreak?.();
 }
 
 // ---------- 🛠️ LUKI-ECKE: Die Abzeichen ----------
@@ -187,7 +241,7 @@ window.zzBadges = (extra = {}) => {
     total: Object.values(stats.played).reduce((a, n) => a + (n | 0), 0),
     maxOne: Math.max(0, ...Object.values(stats.played)),
     days: days.length,
-    streak: longestStreak(days),
+    streak: longestStreak([...days, ...stats.frozen]),
     favs: (window.zzGetFavs?.() || []).length,
     cat, flags: stats.flags,
     weekend: days.some(d => [0, 6].includes(new Date(d + 'T12:00:00').getDay())),

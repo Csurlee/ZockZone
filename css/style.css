@@ -1028,3 +1028,40 @@
 .po-badge-mini > span{cursor:default;}
 .po-all-btn{margin-left:auto; background:rgba(250,204,21,0.15); border:1px solid rgba(250,204,21,0.5); color:#facc15; border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer;}
 .po-all-btn:hover{background:#ca8a04; color:#fff;}
+
+/* 🔥 SERIE (wie bei Duolingo) */
+.streak-btn{border-color:rgba(255,255,255,0.15); color:#9C93B8; white-space:nowrap; flex-shrink:0; filter:grayscale(1); opacity:.8;}
+.streak-btn.lit{filter:none; opacity:1; color:#fb923c; border-color:rgba(251,146,60,0.55); box-shadow:0 0 12px rgba(251,146,60,0.25);}
+.streak-box{text-align:center; max-width:min(400px, 94vw) !important;}
+.streak-big{font-size:72px; line-height:1; filter:grayscale(1) opacity(.5); margin-top:6px;}
+.streak-big.lit{filter:none; animation:streakFlicker 1.6s ease-in-out infinite;}
+.streak-num{font-family:'Fredoka'; font-size:54px; font-weight:700; color:#fb923c; line-height:1.05;}
+.streak-label{font-family:'Fredoka'; font-size:16px; color:var(--text-dim); margin-bottom:14px;}
+.streak-week{display:flex; justify-content:center; gap:6px; margin:10px 0;}
+.streak-day{width:40px; padding:6px 0; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); display:flex; flex-direction:column; align-items:center; gap:2px;}
+.streak-day.on{background:rgba(251,146,60,0.2); border-color:#fb923c;}
+.streak-day.frozen{background:rgba(56,189,248,0.18); border-color:#38bdf8;}
+.streak-day.today{outline:2px solid #facc15; outline-offset:1px;}
+.streak-day.future{opacity:.4;}
+.streak-day-name{font-size:11px; color:var(--text-dim); font-weight:600;}
+.streak-day-icon{font-size:18px; min-height:24px; line-height:24px;}
+.streak-status{margin:12px 0; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.05); font-size:14px;}
+.streak-status.ok{background:rgba(198,255,61,0.12); color:var(--lime);}
+.streak-status.warn{background:rgba(251,146,60,0.14); color:#fdba74;}
+.streak-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0;}
+.streak-stats > div{background:rgba(255,255,255,0.05); border-radius:12px; padding:10px 4px;}
+.streak-stats b{display:block; font-family:'Fredoka'; font-size:24px; color:var(--lime);}
+.streak-stats span{font-size:11.5px; color:var(--text-dim);}
+.streak-ice .off{filter:grayscale(1) opacity(.3);}
+.streak-help{font-size:12px; color:var(--text-dim); line-height:1.4;}
+#streakPop{position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:0; transition:opacity .25s;}
+#streakPop.show{opacity:1; pointer-events:auto;}
+.streak-pop-card{background:linear-gradient(160deg,#2a1450,#14101F); border:2px solid #fb923c; border-radius:24px; padding:22px 26px; text-align:center;
+  box-shadow:0 20px 60px rgba(251,146,60,0.35); transform:scale(.6); transition:transform .35s cubic-bezier(.2,1.6,.4,1);}
+#streakPop.show .streak-pop-card{transform:scale(1);}
+.streak-pop-flame{font-size:84px; line-height:1; animation:streakFlicker 1s ease-in-out infinite;}
+.streak-pop-num{font-family:'Fredoka'; font-size:64px; font-weight:700; color:#fb923c; line-height:1;}
+.streak-pop-label{font-family:'Fredoka'; font-size:20px; margin:4px 0 8px;}
+.streak-pop-extra{font-size:14px; margin-top:8px; color:#7dd3fc; font-weight:600;}
+@keyframes streakFlicker{0%,100%{transform:scale(1) rotate(-3deg);} 50%{transform:scale(1.12) rotate(3deg);}}
+@media (max-width: 600px){ .streak-day{width:34px;} .streak-btn{padding:8px 8px;} }
