@@ -126,6 +126,22 @@ window.zzOpenProfile = async () => {
   renderProfileOverview();
 };
 
+// 🏅 Abzeichen-Kacheln: freigeschaltet = bunt, sonst grau mit Fortschritt (z.B. 3/10)
+function renderBadges(extra){
+  const el = document.getElementById('poBadges');
+  if(!el || !window.zzBadges) return;
+  const list = window.zzBadges(extra);
+  document.getElementById('poBadgeCount').textContent = `${list.filter(b => b.done).length}/${list.length}`;
+  el.innerHTML = list.map(b => {
+    const prog = b.done ? '✓' : (b.known ? `${Math.min(b.have, b.need)}/${b.need}` : '…');
+    return `<div class="po-badge${b.done ? ' done' : ''}" title="${escapeHtml(b.desc)}">
+      <div class="po-badge-icon">${b.done ? b.icon : '🔒'}</div>
+      <div class="po-badge-name">${escapeHtml(b.name)}</div>
+      <div class="po-badge-desc">${escapeHtml(b.desc)}</div>
+      <div class="po-badge-prog">${prog}</div></div>`;
+  }).join('');
+}
+
 // ============ 📊 PROFIL-ÜBERSICHT ============
 // Zeigt oben im Profil: Name, seit wann dabei, Favoriten und die eigenen Rekorde (mit Platz in der Rangliste).
 const LL = (de, en) => getLang() === 'en' ? en : de;
@@ -147,10 +163,13 @@ async function renderProfileOverview(){
       <div class="po-stat"><b id="poRecords">…</b><span>🏆 ${LL('Rekorde', 'Records')}</span></div>
       <div class="po-stat"><b id="poTop">…</b><span>🥇 ${LL('Top 3', 'Top 3')}</span></div>
     </div>
+    <h3 class="po-head">🏅 ${LL('Meine Abzeichen', 'My badges')} <span class="po-count" id="poBadgeCount"></span></h3>
+    <div class="po-badges" id="poBadges"></div>
     <h3 class="po-head">⭐ ${LL('Meine Favoriten', 'My favourites')}</h3>
     <div class="po-games">${favHtml}</div>
     <h3 class="po-head">🏆 ${LL('Meine Rekorde', 'My records')}</h3>
     <div class="po-records" id="poRecordList"><span class="po-empty">${LL('Lade…', 'Loading…')}</span></div>`;
+  renderBadges();
   box.querySelectorAll('.po-game').forEach(b => b.addEventListener('click', () => { window.zzCloseProfile(); window.openGame?.(b.dataset.game); }));
 
   const { data: rows } = await supabase.from('highscores')
@@ -166,6 +185,8 @@ async function renderProfileOverview(){
   ));
   if(currentUser?.id !== user.id) return;
   const top3 = ranks.filter(n => n && n <= 3).length;
+  const extra = { records: list.length, top3, first: ranks.filter(n => n === 1).length };
+  renderBadges(extra); window.zzCheckBadges?.(extra);
   document.getElementById('poRecords').textContent = list.length;
   document.getElementById('poTop').textContent = top3;
   const medal = n => n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : (n ? `#${n}` : '');
@@ -553,6 +574,12 @@ function updateAccountUI(user){
 window.zzIsLoggedIn = () => !!currentUser;
 // ⭐ Favoriten im Konto speichern (core.js ruft das auf, wenn man einen Stern antippt)
 window.zzAccountFavs = () => currentUser ? (currentUser.user_metadata?.favorites ?? null) : null;
+window.zzAccountMeta = (key) => currentUser ? (currentUser.user_metadata?.[key] ?? null) : null;
+window.zzSyncMeta = async (obj) => {
+  if(!currentUser) return;
+  try { await supabase.auth.updateUser({ data: obj }); }
+  catch(e){ console.warn('Konto-Daten speichern fehlgeschlagen:', e.message); }
+};
 window.zzSyncFavs = async (list) => {
   if(!currentUser) return;
   try { await supabase.auth.updateUser({ data: { favorites: list } }); }

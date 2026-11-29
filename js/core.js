@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import { t, getLang } from './i18n.js?v=20261122o';
 import { GAMES } from './games-list.js?v=20261123f';
 import { makeHD } from './hd.js?v=20261122r';
+import { sfx } from './sfx.js';
 
 // 🛡️ Klick-Falle verhindern: Packt eine fremde Seite ZockZone in einen Rahmen, springen wir raus (oder zeigen nichts).
 if (window.top !== window.self) { try { window.top.location.href = window.self.location.href; } catch { document.documentElement.style.display = 'none'; } }
@@ -101,7 +102,7 @@ window.zzGetFavs = () => favs.slice();
 window.zzToggleFav = (id) => {
   if(!validGame(id)) return;
   favs = isFav(id) ? favs.filter(x => x !== id) : [...favs, id];
-  saveFavs();
+  saveFavs(); checkBadges();
 };
 window.zzGameInfo = (id) => { const g = GAMES.find(x => x.id === id); return g ? { icon: g.icon, title: gameTitle(g) } : null; };
 // Beim Einloggen: Favoriten vom Konto und vom Browser zusammenlegen. Beim Ausloggen: Liste leeren (sie ist ja im Konto gespeichert).
@@ -116,7 +117,106 @@ function mergeAccountFavs(){
   } else if(favLoggedIn){ favs = []; saveFavs(false); }
   favLoggedIn = loggedIn;
 }
-window.addEventListener('zz:auth-changed', mergeAccountFavs);
+window.addEventListener('zz:auth-changed', () => { mergeAccountFavs(); mergeAccountStats(); });
+
+// ============ 🏅 ABZEICHEN ============
+// Die ZockZone merkt sich, welche Spiele du wie oft startest und an welchen Tagen du spielst.
+// Daraus werden Abzeichen freigeschaltet. Eingeloggt wird das auch im Konto gespeichert.
+const STATS_KEY = 'zz_stats', SEEN_KEY = 'zz_badges_seen';
+function loadStats(){
+  try {
+    const o = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+    return { played: (o.played && typeof o.played === 'object') ? o.played : {}, days: Array.isArray(o.days) ? o.days : [] };
+  } catch { return { played: {}, days: [] }; }
+}
+let stats = loadStats(), statsSyncTimer = null, statsLoggedIn = false;
+const dayStr = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function saveStats(syncToAccount = true){
+  stats.days = [...new Set(stats.days)].sort().slice(-400);
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
+  if(syncToAccount && window.zzSyncMeta){ clearTimeout(statsSyncTimer); statsSyncTimer = setTimeout(() => window.zzSyncMeta({ stats }), 3000); }
+}
+// Längste Serie von Tagen hintereinander
+function longestStreak(days){
+  const sorted = [...new Set(days)].sort(); let best = 0, run = 0, prev = null;
+  for(const d of sorted){
+    const t0 = new Date(d + 'T12:00:00');
+    run = (prev && Math.round((t0 - prev) / 86400000) === 1) ? run + 1 : 1;
+    best = Math.max(best, run); prev = t0;
+  }
+  return best;
+}
+function mergeAccountStats(){
+  const loggedIn = !!(window.zzIsLoggedIn && window.zzIsLoggedIn());
+  if(loggedIn){
+    const r = window.zzAccountMeta?.('stats');
+    if(r && typeof r === 'object'){
+      for(const [id, n] of Object.entries(r.played || {})) if(validGame(id)) stats.played[id] = Math.max(stats.played[id] || 0, n | 0);
+      if(Array.isArray(r.days)) stats.days = stats.days.concat(r.days.filter(d => /^\d{4}-\d\d-\d\d$/.test(d)));
+    }
+    saveStats(true);
+    checkBadges();
+  } else if(statsLoggedIn){ stats = { played: {}, days: [] }; saveStats(false); try { localStorage.removeItem(SEEN_KEY); } catch {} }
+  statsLoggedIn = loggedIn;
+}
+function countGame(id){
+  stats.played[id] = (stats.played[id] || 0) + 1;
+  stats.days.push(dayStr(new Date()));
+  saveStats(true);
+  checkBadges();
+}
+const CATS = ['arcade', 'puzzle', 'reflex', '2player'];
+// 🛠️ LUKI-ECKE: Hier kannst du eigene Abzeichen erfinden! Jedes braucht eine id, ein icon, Namen, Text und wann man es bekommt (get / need).
+const BADGES = [
+  { id:'first',    icon:'👣', de:'Erster Schritt',  en:'First step',      dd:'Dein erstes Spiel gestartet',        ed:'Started your first game',          get:c => c.distinct, need:1 },
+  { id:'explorer', icon:'🎮', de:'Entdecker',       en:'Explorer',        dd:'10 verschiedene Spiele gespielt',    ed:'Played 10 different games',        get:c => c.distinct, need:10 },
+  { id:'traveler', icon:'🧭', de:'Weltenbummler',   en:'Globetrotter',    dd:'25 verschiedene Spiele gespielt',    ed:'Played 25 different games',        get:c => c.distinct, need:25 },
+  { id:'all',      icon:'💯', de:'Alles-Zocker',    en:'Completionist',   dd:'Jedes Spiel der ZockZone gespielt',  ed:'Played every ZockZone game',       get:c => c.distinct, need:GAMES.length },
+  { id:'starts',   icon:'🕹️', de:'Dauerzocker',     en:'Non-stop gamer',  dd:'100 Mal ein Spiel gestartet',        ed:'Started a game 100 times',         get:c => c.total,    need:100 },
+  { id:'allround', icon:'🌈', de:'Allrounder',      en:'All-rounder',     dd:'Aus jeder Kategorie ein Spiel',      ed:'One game from every category',     get:c => c.cats,     need:CATS.length },
+  { id:'team',     icon:'👥', de:'Teamplayer',      en:'Team player',     dd:'Ein 2-Spieler-Spiel gespielt',       ed:'Played a 2-player game',           get:c => c.two,      need:1 },
+  { id:'fav',      icon:'⭐', de:'Sammler',         en:'Collector',       dd:'5 Spiele als Favorit',               ed:'5 games as favourites',            get:c => c.favs,     need:5 },
+  { id:'streak3',  icon:'🔥', de:'Treuer Zocker',   en:'Loyal gamer',     dd:'3 Tage hintereinander gespielt',     ed:'Played 3 days in a row',           get:c => c.streak,   need:3 },
+  { id:'streak7',  icon:'🗓️', de:'Wochen-Held',     en:'Week hero',       dd:'7 Tage hintereinander gespielt',     ed:'Played 7 days in a row',           get:c => c.streak,   need:7 },
+  { id:'records',  icon:'🏆', de:'Rekordjäger',     en:'Record hunter',   dd:'Bei 10 Spielen einen Rekord',        ed:'A record in 10 games',             get:c => c.records,  need:10, login:true },
+  { id:'podium',   icon:'🥉', de:'Treppchen',       en:'Podium',          dd:'Einmal unter den Top 3',             ed:'Once in the top 3',                get:c => c.top3,     need:1,  login:true },
+  { id:'champ',    icon:'👑', de:'Champion',        en:'Champion',        dd:'Einmal Platz 1 in einer Rangliste',  ed:'Rank 1 on a leaderboard once',     get:c => c.first,    need:1,  login:true },
+];
+// extra = Zahlen aus der Rangliste (nur im Profil bekannt): { records, top3, first }
+window.zzBadges = (extra = {}) => {
+  const ids = Object.keys(stats.played).filter(validGame);
+  const c = {
+    distinct: ids.length,
+    total: Object.values(stats.played).reduce((a, n) => a + (n | 0), 0),
+    cats: CATS.filter(cat => ids.some(id => GAMES.find(g => g.id === id)?.cat === cat)).length,
+    two: ids.filter(id => GAMES.find(g => g.id === id)?.cat === '2player').length,
+    favs: favs.length,
+    streak: longestStreak(stats.days),
+    records: extra.records ?? null, top3: extra.top3 ?? null, first: extra.first ?? null,
+  };
+  return BADGES.map(b => {
+    const have = b.get(c);
+    return { id: b.id, icon: b.icon, name: L(b.de, b.en), desc: L(b.dd, b.ed), need: b.need, have: have ?? 0, known: have !== null, done: have !== null && have >= b.need };
+  });
+};
+function badgeToast(msg){
+  let el = document.getElementById('zzBadgeToast');
+  if(!el){ el = document.createElement('div'); el.id = 'zzBadgeToast'; document.body.appendChild(el); }
+  el.textContent = msg; el.className = 'zz-toast zz-badge-toast zz-toast-show';
+  clearTimeout(el._t); el._t = setTimeout(() => { el.className = 'zz-toast zz-badge-toast'; }, 4500);
+}
+function checkBadges(extra){
+  let seen; try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { seen = []; }
+  if(!Array.isArray(seen)) seen = [];
+  const fresh = window.zzBadges(extra).filter(b => b.done && !seen.includes(b.id));
+  if(!fresh.length) return;
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, ...fresh.map(b => b.id)])); } catch {}
+  sfx.win?.();
+  badgeToast(fresh.length === 1
+    ? `🏅 ${L('Neues Abzeichen', 'New badge')}: ${fresh[0].icon} ${fresh[0].name}!`
+    : `🏅 ${fresh.length} ${L('neue Abzeichen', 'new badges')}: ${fresh.map(b => b.icon).join(' ')}`);
+}
+window.zzCheckBadges = checkBadges;
 function renderPlayerFav(){
   const b = document.getElementById('playerFavBtn');
   if(!b || !currentGameId) return;
@@ -308,7 +408,7 @@ let currentCleanup = null;
 function openGame(id){
   const g = GAMES.find(x=>x.id===id);
   playerTitle.textContent = g.icon + '  ' + gameTitle(g);
-  currentGameId = id; renderPlayerFav();
+  currentGameId = id; renderPlayerFav(); countGame(id);
   overlay.classList.add('open');
   renderPlayerRating(id);
   loadGame(id);
