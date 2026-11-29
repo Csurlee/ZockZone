@@ -21,7 +21,7 @@
   [hidden]{display:none!important;}
   html{scroll-behavior:smooth;}
   body{
-    background: radial-gradient(1200px 600px at 10% -10%, #2A2050 0%, var(--bg) 55%), var(--bg);
+    background: transparent;
     color: var(--text);
     font-family: 'Inter', sans-serif;
     min-height:100vh;
@@ -1102,3 +1102,15 @@
 #zzClockList button.active{color:var(--lime); font-weight:700;}
 .zz-clock-t{color:var(--text-dim); font-variant-numeric:tabular-nums;}
 @media (max-width: 600px){ .zz-clock-wrap{margin-left:8px;} .zz-clock{font-size:12px; padding:6px 9px;} }
+
+/* 🌈 REGENBOGEN-HINTERGRUND der ganzen Seite (wie bei der Uhr, aber abgedunkelt, damit man alles lesen kann) */
+html{background:var(--bg);}
+body::before{
+  content:""; position:fixed; top:0; left:0; width:200vw; height:100vh; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(rgba(20,16,31,0.55), rgba(20,16,31,0.55)),
+    linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#3b82f6,#8b5cf6,#ec4899,#ef4444);
+  animation:zzRegenbogenSeite 20s linear infinite;
+}
+@keyframes zzRegenbogenSeite{from{transform:translateX(0);} to{transform:translateX(-100vw);}}
+@media (prefers-reduced-motion: reduce){ body::before{animation:none;} }
