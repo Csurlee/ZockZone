@@ -127,11 +127,11 @@ window.zzOpenProfile = async () => {
 };
 
 // 🏅 Abzeichen-Kacheln: freigeschaltet = bunt, sonst grau mit Fortschritt (z.B. 3/10)
-function renderBadges(extra){
-  const el = document.getElementById('poBadges');
+function renderBadges(extra, elId = 'poBadges', countId = 'poBadgeCount'){
+  const el = document.getElementById(elId);
   if(!el || !window.zzBadges) return;
   const list = window.zzBadges(extra);
-  document.getElementById('poBadgeCount').textContent = `${list.filter(b => b.done).length}/${list.length}`;
+  document.getElementById(countId).textContent = `${list.filter(b => b.done).length}/${list.length}`;
   el.innerHTML = list.map(b => {
     const prog = b.done ? '✓' : (b.known ? `${Math.min(b.have, b.need)}/${b.need}` : '…');
     return `<div class="po-badge${b.done ? ' done' : ''}" title="${escapeHtml(b.desc)}">
@@ -141,6 +141,37 @@ function renderBadges(extra){
       <div class="po-badge-prog">${prog}</div></div>`;
   }).join('');
 }
+
+// Meine Rekorde + mein Platz in jeder Rangliste (wird für Profil und Abzeichen gebraucht)
+async function loadMyRecords(user){
+  const { data: rows } = await supabase.from('highscores')
+    .select('game_id, game_title, score, updated_at')
+    .eq('user_id', user.id)
+    .order('updated_at', { ascending: false });
+  const list = rows || [];
+  // Platz in der Rangliste: Wie viele Leute haben bei diesem Spiel MEHR Punkte? +1 = mein Platz
+  const ranks = await Promise.all(list.map(r =>
+    supabase.from('highscores').select('user_id', { count: 'exact', head: true }).eq('game_id', r.game_id).gt('score', r.score)
+      .then(({ count }) => (count ?? 0) + 1).catch(() => null)
+  ));
+  const extra = { records: list.length, top3: ranks.filter(n => n && n <= 3).length, first: ranks.filter(n => n === 1).length };
+  return { list, ranks, extra };
+}
+
+// ============ 🏅 ABZEICHEN-FENSTER (Symbol oben in der Leiste) ============
+window.zzOpenBadges = async () => {
+  document.getElementById('badgesOverlay').classList.add('open');
+  document.getElementById('badgesTitle').textContent = LL('Abzeichen', 'Badges');
+  const hint = document.getElementById('badgesHint');
+  hint.textContent = currentUser ? '' : LL('🔑 Log dich ein, dann werden deine Abzeichen im Konto gespeichert und die Ranglisten-Abzeichen 🏆🥉👑 freigeschaltet.', '🔑 Log in to save your badges in your account and unlock the leaderboard badges 🏆🥉👑.');
+  renderBadges(undefined, 'badgesAll', 'badgesAllCount');
+  if(!currentUser) return;
+  const user = currentUser;
+  const { extra } = await loadMyRecords(user);
+  if(currentUser?.id !== user.id) return;
+  renderBadges(extra, 'badgesAll', 'badgesAllCount'); window.zzCheckBadges?.(extra);
+};
+window.zzCloseBadges = () => document.getElementById('badgesOverlay').classList.remove('open');
 
 // ============ 📊 PROFIL-ÜBERSICHT ============
 // Zeigt oben im Profil: Name, seit wann dabei, Favoriten und die eigenen Rekorde (mit Platz in der Rangliste).
@@ -172,20 +203,9 @@ async function renderProfileOverview(){
   renderBadges();
   box.querySelectorAll('.po-game').forEach(b => b.addEventListener('click', () => { window.zzCloseProfile(); window.openGame?.(b.dataset.game); }));
 
-  const { data: rows } = await supabase.from('highscores')
-    .select('game_id, game_title, score, updated_at')
-    .eq('user_id', user.id)
-    .order('updated_at', { ascending: false });
+  const { list, ranks, extra } = await loadMyRecords(user);
   if(currentUser?.id !== user.id) return;
-  const list = rows || [];
-  // Platz in der Rangliste: Wie viele Leute haben bei diesem Spiel MEHR Punkte? +1 = mein Platz
-  const ranks = await Promise.all(list.map(r =>
-    supabase.from('highscores').select('user_id', { count: 'exact', head: true }).eq('game_id', r.game_id).gt('score', r.score)
-      .then(({ count }) => (count ?? 0) + 1).catch(() => null)
-  ));
-  if(currentUser?.id !== user.id) return;
-  const top3 = ranks.filter(n => n && n <= 3).length;
-  const extra = { records: list.length, top3, first: ranks.filter(n => n === 1).length };
+  const top3 = extra.top3;
   renderBadges(extra); window.zzCheckBadges?.(extra);
   document.getElementById('poRecords').textContent = list.length;
   document.getElementById('poTop').textContent = top3;

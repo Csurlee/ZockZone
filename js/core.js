@@ -209,14 +209,24 @@ function checkBadges(extra){
   let seen; try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { seen = []; }
   if(!Array.isArray(seen)) seen = [];
   const fresh = window.zzBadges(extra).filter(b => b.done && !seen.includes(b.id));
-  if(!fresh.length) return;
+  if(!fresh.length){ renderBadgeHeader(); return; }
   try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, ...fresh.map(b => b.id)])); } catch {}
   sfx.win?.();
   badgeToast(fresh.length === 1
     ? `🏅 ${L('Neues Abzeichen', 'New badge')}: ${fresh[0].icon} ${fresh[0].name}!`
     : `🏅 ${fresh.length} ${L('neue Abzeichen', 'new badges')}: ${fresh.map(b => b.icon).join(' ')}`);
+  renderBadgeHeader();
 }
 window.zzCheckBadges = checkBadges;
+setTimeout(() => renderBadgeHeader(), 0);
+// 🏅 Zahl am Symbol oben: wie viele Abzeichen schon freigeschaltet sind
+function renderBadgeHeader(){
+  const el = document.getElementById('badgeHeaderCount'); if(!el) return;
+  let seen; try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { seen = []; }
+  const ids = new Set([...(Array.isArray(seen) ? seen : []), ...window.zzBadges().filter(b => b.done).map(b => b.id)]);
+  el.textContent = `${BADGES.filter(b => ids.has(b.id)).length}/${BADGES.length}`;
+}
+window.addEventListener('zz:auth-changed', renderBadgeHeader);
 function renderPlayerFav(){
   const b = document.getElementById('playerFavBtn');
   if(!b || !currentGameId) return;

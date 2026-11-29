@@ -491,6 +491,7 @@
     .searchbar input{font-size:16px;}
     /* Ranking-Button: Icon sichtbar, Text abgeschnitten */
     .ranking-btn{overflow:hidden; max-width:40px; padding:8px 10px; flex-shrink:0; white-space:nowrap;}
+    .badge-header-btn{flex-shrink:0; white-space:nowrap;}
     /* Registrieren-Button: kompakt aber sichtbar */
     #signupBtn{padding:8px 10px; font-size:12px;}
     .account-btn{padding:8px 10px; font-size:12px; min-height:40px;}
@@ -1020,3 +1021,5 @@
 .po-badge-desc{font-size:10px; color:var(--text-dim); line-height:1.25; margin-top:2px;}
 .po-badge-prog{font-size:11px; color:var(--lime); margin-top:3px; font-weight:600;}
 .zz-badge-toast{background:linear-gradient(135deg,#7c3aed,#ca8a04); color:#fff; border-color:#facc15; bottom:80px;}
+
+.badge-header-btn{border-color:rgba(250,204,21,0.35); color:#facc15; white-space:nowrap;}
