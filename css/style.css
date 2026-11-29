@@ -1114,3 +1114,8 @@ body::before{
 }
 @keyframes zzRegenbogenSeite{from{transform:translateX(0);} to{transform:translateX(-100vw);}}
 @media (prefers-reduced-motion: reduce){ body::before{animation:none;} }
+
+/* Lesbarkeit auf dem bunten Hintergrund: Texte, die direkt auf dem Regenbogen stehen, bekommen Weiß + Schatten */
+.section-head h2, .section-head span, footer, footer .footer-link{color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.5);}
+/* Uhr hebt sich vom Regenbogen-Hintergrund ab */
+.zz-clock{border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,0.5), 0 0 12px rgba(255,255,255,0.35);}
