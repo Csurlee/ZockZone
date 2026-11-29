@@ -1082,5 +1082,5 @@
 .diff-hard.on{background:rgba(239,68,68,0.2); border-color:#ef4444; color:#fca5a5;}
 
 /* 🕒 UHR (deutsche Zeit) */
-.zz-clock{font-family:'Fredoka',sans-serif; font-weight:600; font-size:14px; color:#a5f3fc; border:1px solid rgba(165,243,252,0.35); border-radius:999px; padding:6px 12px; white-space:nowrap; flex-shrink:0; font-variant-numeric:tabular-nums;}
-@media (max-width: 600px){ .zz-clock{font-size:12px; padding:6px 9px;} }
+.zz-clock{font-family:'Fredoka',sans-serif; font-weight:600; font-size:14px; color:#a5f3fc; border:1px solid rgba(165,243,252,0.35); border-radius:999px; padding:6px 12px; white-space:nowrap; flex-shrink:0; font-variant-numeric:tabular-nums; margin-left:24px;}
+@media (max-width: 600px){ .zz-clock{font-size:12px; padding:6px 9px; margin-left:8px;} }
