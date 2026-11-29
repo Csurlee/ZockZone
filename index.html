@@ -155,13 +155,19 @@
 <meta name="twitter:description" content="100 kostenlose Mini-Games direkt im Browser spielen. Kein Download nötig!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261129h">
+<link rel="stylesheet" href="css/style.css?v=20261129i">
 </head>
 <body>
 
 <header>
   <div class="brand"><span class="dot"></span>ZockZone</div>
-  <div class="zz-clock" id="zzClock" title="Deutsche Zeit">🕒 <span id="zzClockTime">--:--:--</span></div>
+  <div class="zz-clock-wrap" id="zzClockWrap">
+    <button class="zz-clock" id="zzClock" type="button" title="Uhr – Land wählen"><span id="zzClockFlag">🇩🇪</span> <span id="zzClockTime">--:--:--</span></button>
+    <div class="zz-clock-menu" id="zzClockMenu" hidden>
+      <input id="zzClockSearch" type="text" placeholder="Land suchen…" autocomplete="off">
+      <div id="zzClockList"></div>
+    </div>
+  </div>
   <div class="searchbar">
     🔍 <input id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Spiele suchen…">
   </div>
@@ -440,6 +446,7 @@
           <li><code>zz_favs</code> – deine ⭐ Favoriten</li>
           <li><code>zz_stats</code> – Spiel-Statistik für 🏅 Abzeichen und 🔥 Serie: welche Spiele du wie oft gestartet hast, an welchen Tagen, ob du schon mal morgens/mittags/abends gespielt hast, welche Spiele du bewertet hast, Streak-Freezes</li>
           <li><code>zz_badges_seen</code> – welche Abzeichen dir schon angezeigt wurden</li>
+          <li><code>zz_clock_tz</code> – welches Land die 🕒 Uhr in der Kopfleiste anzeigt</li>
         </ul>
         <p>Diese Daten bleiben auf deinem Gerät und werden <strong>nicht</strong> an andere weitergegeben. Beim Ausloggen werden Favoriten und Statistik auf dem Gerät gelöscht. Du kannst alles jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (für die von dir genutzten Funktionen unbedingt erforderlich) bzw. Art. 6 Abs. 1 lit. b DSGVO.</p>
         <p>Bei der Registrierung setzt <strong>Cloudflare Turnstile</strong> (Bot-Schutz) eigene technische Daten ein, siehe Abschnitt 5.</p>
@@ -516,6 +523,7 @@
           <li><code>zz_favs</code> – your ⭐ favourites</li>
           <li><code>zz_stats</code> – game statistics for 🏅 badges and 🔥 streaks: which games you started and how often, on which days, whether you played in the morning/at noon/in the evening, which games you rated, streak freezes</li>
           <li><code>zz_badges_seen</code> – which badges have already been shown to you</li>
+          <li><code>zz_clock_tz</code> – which country the 🕒 clock in the header shows</li>
         </ul>
         <p>This data stays on your device and is <strong>not</strong> shared with anyone. Favourites and statistics are removed from the device when you log out. You can delete everything at any time in your browser settings ("clear site data"). Legal basis: Section 25(2) no. 2 TDDDG (strictly necessary for the features you use) and Art. 6(1)(b) GDPR.</p>
         <p>During registration, <strong>Cloudflare Turnstile</strong> (bot protection) uses its own technical data, see section 5.</p>
@@ -701,6 +709,6 @@
 <script type="module" src="js/online.js?v=20261129e"></script>
 <script type="module" src="js/music.js?v=20261122r"></script>
 <script type="module" src="js/report.js?v=20261129e"></script>
-<script src="js/clock.js?v=20261129a"></script>
+<script src="js/clock.js?v=20261129b"></script>
 </body>
 </html>
