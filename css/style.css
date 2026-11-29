@@ -1065,3 +1065,9 @@
 .streak-pop-extra{font-size:14px; margin-top:8px; color:#7dd3fc; font-weight:600;}
 @keyframes streakFlicker{0%,100%{transform:scale(1) rotate(-3deg);} 50%{transform:scale(1.12) rotate(3deg);}}
 @media (max-width: 600px){ .streak-day{width:34px;} .streak-btn{padding:8px 8px;} }
+
+/* 📄 Datenschutz */
+.ds-stand{font-size:12px; color:var(--text-dim); margin-bottom:4px;}
+.ds-list{margin:6px 0 10px 18px; font-size:13px; line-height:1.55;}
+.ds-list code, .datenschutz-content p code{background:rgba(255,255,255,0.08); padding:1px 5px; border-radius:5px; font-size:12px;}
+.ds-consent-state{font-weight:600; font-size:13.5px;}

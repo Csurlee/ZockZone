@@ -1,7 +1,7 @@
 // ===== 🐞 PROBLEM MELDEN =====
 // Öffnet ein Fenster mit Titel + Beschreibung und schickt die Meldung an report.php.
 // Die Meldungen erscheinen auf der Admin-Seite unter "Meldungen".
-import { t, getLang } from './i18n.js?v=20261122o';
+import { t, getLang } from './i18n.js?v=20261129e';
 
 const $ = id => document.getElementById(id);
 const overlay = $('reportOverlay');

@@ -2,7 +2,7 @@
 // Die ZockZone merkt sich, was du spielst (welche Spiele, wie oft, an welchen Tagen, um welche Uhrzeit).
 // Daraus werden Abzeichen freigeschaltet. Eingeloggt wird alles im Konto gespeichert (auth.js → zzSyncMeta).
 import { GAMES } from './games-list.js?v=20261123f';
-import { getLang } from './i18n.js?v=20261122o';
+import { getLang } from './i18n.js?v=20261129e';
 import { sfx } from './sfx.js';
 
 const L = (de, en) => getLang() === 'en' ? en : de;

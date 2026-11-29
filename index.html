@@ -155,7 +155,7 @@
 <meta name="twitter:description" content="100 kostenlose Mini-Games direkt im Browser spielen. Kein Download nötig!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261129d">
+<link rel="stylesheet" href="css/style.css?v=20261129e">
 </head>
 <body>
 
@@ -393,11 +393,11 @@
 <div id="cookieBanner" hidden class="cookie-banner">
   <div class="cookie-banner-inner">
     <div class="cookie-banner-text">
-      <strong data-i18n="cookie.title">🍪 Diese Website verwendet Cookies</strong>
-      <p data-i18n="cookie.text">Wir nutzen notwendige Cookies für den Login sowie optionale Statistik-Cookies. Chat-Nachrichten werden zur Moderation an OpenAI übermittelt. Du kannst frei wählen.</p>
+      <strong data-i18n="cookie.title">🍪 Cookies &amp; Speicher</strong>
+      <p data-i18n="cookie.text">Wir setzen keine Werbe-Cookies. Im Browser speichern wir nur, was ZockZone braucht: Login, Sprache, Musik, ⭐ Favoriten, 🏅 Abzeichen und 🔥 Serie. Optional kannst du eine anonyme Besucher-Statistik erlauben. Chat-Nachrichten werden zur Moderation an OpenAI übermittelt, bei der Registrierung schützt Cloudflare Turnstile vor Bots.</p>
     </div>
     <div class="cookie-banner-actions">
-      <button class="cookie-btn-all"  onclick="zzAcceptAll()" data-i18n="cookie.btn.all">Alle akzeptieren</button>
+      <button class="cookie-btn-all"  onclick="zzAcceptAll()" data-i18n="cookie.btn.all">Statistik erlauben</button>
       <button class="cookie-btn-ess"  onclick="zzAcceptEssential()" data-i18n="cookie.btn.essential">Nur notwendige</button>
       <button class="cookie-btn-info" onclick="zzOpenDatenschutz()" data-i18n="cookie.btn.info">Datenschutz</button>
     </div>
@@ -413,45 +413,74 @@
 
       <!-- DEUTSCH -->
       <div data-lang="de">
+        <p class="ds-stand">Stand: 29.11.2026</p>
         <h3>1. Verantwortlicher</h3>
         <p>ZockZone, betrieben von Csurlee · Kontakt: dembrovszky@gmail.com</p>
 
-        <h3>2. Welche Daten wir speichern</h3>
-
-        <p><strong>Notwendige Cookies / Lokaler Speicher:</strong><br>
-        Für den Login speichern wir deine Session-Daten im lokalen Speicher deines Browsers (localStorage). Zusätzlich speichern wir deine Ton-Einstellung für den Chat-Benachrichtigungston lokal. Dies ist technisch notwendig und erfordert keine Einwilligung. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-
-        <p><strong>Profildaten (bei Registrierung):</strong><br>
-        E-Mail-Adresse, Anzeigename, gewählter Avatar, Highscores sowie der Zeitstempel deiner letzten Aktivität (für den Online-Status im Freunde-System) werden in unserer Datenbank gespeichert. Du kannst dein Konto jederzeit löschen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-
-        <p><strong>Lobby-Chat &amp; privater Raum-Chat:</strong><br>
-        Nachrichten im öffentlichen Lobby-Chat sowie im privaten Raum-Chat (zwischen zwei Spielern) werden mit Benutzername, Avatar und Zeitstempel gespeichert. Chat-Nachrichten können von Moderatoren und Administratoren eingesehen und gelöscht werden. Private Raum-Nachrichten werden automatisch gelöscht, wenn der Raum aufgelöst wird. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-
-        <p><strong>Freundschaftssystem:</strong><br>
-        Wenn du einem anderen Spieler eine Freundschaftsanfrage sendest oder annimmst, wird die Verbindung zwischen beiden Nutzer-IDs in unserer Datenbank gespeichert. Du kannst Freundschaften jederzeit selbst entfernen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-
-        <p><strong>Online-Spielräume:</strong><br>
-        Beim Erstellen oder Beitreten eines Online-Spielraums werden Name, Avatar und deine Nutzer-ID vorübergehend im Raum-Datensatz gespeichert. Diese Daten werden gelöscht, sobald der Raum aufgelöst wird. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-
-        <p><strong>Chat-Moderations-Bot (KI):</strong><br>
-        Jede Chat-Nachricht wird automatisch durch unseren Moderations-Bot überprüft. Dabei werden Nachrichtentexte an die OpenAI Moderation API (OpenAI, LLC, San Francisco, USA) übertragen, um unangemessene Inhalte zu erkennen. OpenAI verarbeitet diese Texte ausschließlich zur Inhaltsmoderation; es findet kein dauerhaftes Speichern oder Training statt. Zusätzlich prüft der Bot lokal eine Wortliste auf verbotene Begriffe. Flaggend erkannte Nachrichten werden automatisch gelöscht; bei schweren Verstößen wird der Nutzer temporär stummgeschaltet. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren Plattform). Weitere Informationen: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Datenschutzrichtlinie</a>.</p>
-
-        <p><strong>Statistik-Cookies (nur mit Einwilligung):</strong><br>
-        Mit deiner Zustimmung erfassen wir anonymisierte Besucherdaten: Seitenaufruf, gehashte IP-Adresse (nicht rückverfolgbar), ungefähren Standort (Land/Stadt) sowie Browser-Informationen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO.</p>
-
-        <p><strong>Cloudflare Turnstile (CAPTCHA / Bot-Schutz):</strong><br>
-        Bei der Registrierung setzen wir Cloudflare Turnstile ein, um automatisierte Massenregistrierungen zu verhindern. Dabei werden technische Daten (IP-Adresse, Browser-Informationen, Interaktionsmuster) an Cloudflare Inc., USA übermittelt. Die Datenübertragung erfolgt auf Basis des EU-US Data Privacy Framework. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Datenschutzrichtlinie</a>.</p>
-
+        <h3>2. Hosting &amp; Server</h3>
+        <p><strong>Eigener Server:</strong><br>
+        ZockZone und die Datenbank (Supabase, selbst betrieben) laufen auf unserem eigenen Server. Beim Aufruf der Seite verarbeitet der Webserver technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser-Kennung), um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+        <p><strong>Cloudflare (Netzwerk &amp; Schutz):</strong><br>
+        Alle Aufrufe laufen über das Netzwerk von Cloudflare Inc., USA, das die Seite schneller und sicherer macht. Dabei verarbeitet Cloudflare deine IP-Adresse und technische Verbindungsdaten. Die Übermittlung erfolgt auf Basis des EU-US Data Privacy Framework. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Datenschutzrichtlinie</a>.</p>
+        <p><strong>Externe Programm-Bibliothek (esm.sh):</strong><br>
+        Den Programmcode für Login, Chat und Online-Spiele (supabase-js) laden wir vom Dienst esm.sh. Dabei wird deine IP-Adresse an esm.sh übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
         <p><strong>Google Fonts:</strong><br>
-        Diese Website lädt Schriftarten von Google Fonts (fonts.googleapis.com). Dabei wird deine IP-Adresse an Google übertragen. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzrichtlinie</a>.</p>
+        Diese Website lädt Schriftarten von Google Fonts (fonts.googleapis.com, fonts.gstatic.com). Dabei wird deine IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzrichtlinie</a>.</p>
 
-        <h3>3. Speicherdauer</h3>
-        <p>Session-Daten: bis zum Logout. Profildaten: bis zur Kontolöschung. Lobby-Chat-Nachrichten: unbegrenzt, außer sie werden gelöscht. Raum-Chat-Nachrichten: werden mit dem Raum automatisch gelöscht. Freundschaften: bis zur manuellen Entfernung. Besucherdaten: max. 90 Tage. Turnstile-Daten: werden von Cloudflare nach kurzer Zeit automatisch gelöscht.</p>
+        <h3>3. Speicher in deinem Browser (Cookies / localStorage)</h3>
+        <p>Wir setzen <strong>keine Werbe- oder Tracking-Cookies</strong>. Im lokalen Speicher deines Browsers (localStorage) legen wir nur ab, was die Spiele-Funktionen brauchen:</p>
+        <ul class="ds-list">
+          <li><code>sb-…-auth-token</code> – deine Login-Sitzung (nur wenn du eingeloggt bist)</li>
+          <li><code>zz_consent</code> – deine Auswahl im Cookie-Hinweis</li>
+          <li><code>zz_lang</code> – Sprache (Deutsch/Englisch)</li>
+          <li><code>zz_music</code> – Hintergrundmusik an/aus</li>
+          <li><code>zzChatSound</code> – Chat-Benachrichtigungston an/aus</li>
+          <li><code>zz_favs</code> – deine ⭐ Favoriten</li>
+          <li><code>zz_stats</code> – Spiel-Statistik für 🏅 Abzeichen und 🔥 Serie: welche Spiele du wie oft gestartet hast, an welchen Tagen, ob du schon mal morgens/mittags/abends gespielt hast, welche Spiele du bewertet hast, Streak-Freezes</li>
+          <li><code>zz_badges_seen</code> – welche Abzeichen dir schon angezeigt wurden</li>
+        </ul>
+        <p>Diese Daten bleiben auf deinem Gerät und werden <strong>nicht</strong> an andere weitergegeben. Beim Ausloggen werden Favoriten und Statistik auf dem Gerät gelöscht. Du kannst alles jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (für die von dir genutzten Funktionen unbedingt erforderlich) bzw. Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p>Bei der Registrierung setzt <strong>Cloudflare Turnstile</strong> (Bot-Schutz) eigene technische Daten ein, siehe Abschnitt 5.</p>
 
-        <h3>4. Deine Rechte (DSGVO)</h3>
-        <p>Du hast das Recht auf <strong>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung</strong> sowie <strong>Datenübertragbarkeit</strong>. Du kannst deine Einwilligung zur Statistik jederzeit widerrufen. Zur Ausübung deiner Rechte wende dich an: dembrovszky@gmail.com</p>
+        <h3>4. Wenn du ein Konto hast</h3>
+        <p><strong>Profildaten:</strong><br>
+        E-Mail-Adresse, Anzeigename, gewählter Avatar und der Zeitpunkt deiner letzten Aktivität (für den Online-Status im Freunde-System) werden in unserer Datenbank gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Favoriten, Abzeichen &amp; Serie:</strong><br>
+        Damit sie auch auf anderen Geräten da sind, speichern wir deine Favoriten und die Spiel-Statistik aus Abschnitt 3 (<code>zz_favs</code>, <code>zz_stats</code>) zusätzlich in deinem Konto. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Highscores &amp; Rangliste:</strong><br>
+        Deine Bestwerte werden mit deinem Anzeigenamen gespeichert und in der öffentlichen Rangliste angezeigt. Im Profil kannst du deinen Namen in der Rangliste verbergen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Bewertungen:</strong><br>
+        Wenn du ein Spiel mit Sternen bewertest, speichern wir die Bewertung mit deiner Nutzer-ID. Öffentlich wird nur der Durchschnitt angezeigt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Lobby-Chat &amp; privater Raum-Chat:</strong><br>
+        Nachrichten im öffentlichen Lobby-Chat sowie im privaten Raum-Chat (zwischen zwei Spielern) werden mit Benutzername, Avatar und Zeitstempel gespeichert. Moderatoren und Administratoren können Chat-Nachrichten einsehen und löschen. Private Raum-Nachrichten werden automatisch gelöscht, wenn der Raum aufgelöst wird. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Freundschaftssystem:</strong><br>
+        Wenn du einem anderen Spieler eine Freundschaftsanfrage sendest oder annimmst, wird die Verbindung zwischen beiden Nutzer-IDs gespeichert. Du kannst Freundschaften jederzeit entfernen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>Online-Spielräume:</strong><br>
+        Beim Erstellen oder Beitreten eines Online-Spielraums werden Name, Avatar und deine Nutzer-ID vorübergehend im Raum gespeichert und gelöscht, sobald der Raum aufgelöst wird. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <p><strong>E-Mails (Resend):</strong><br>
+        Bestätigungs-, Passwort- und Info-E-Mails verschicken wir über den Dienst Resend (Resend Inc., USA). Dafür wird deine E-Mail-Adresse an Resend übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend Datenschutzrichtlinie</a>.</p>
 
-        <h3>5. Einwilligung verwalten</h3>
+        <h3>5. Weitere Funktionen</h3>
+        <p><strong>Chat-Moderations-Bot (KI):</strong><br>
+        Jede Chat-Nachricht wird automatisch von unserem Moderations-Bot geprüft. Dabei werden Nachrichtentexte an die OpenAI Moderation API (OpenAI, LLC, San Francisco, USA) übertragen, um unangemessene Inhalte zu erkennen. Zusätzlich prüft der Bot lokal eine Wortliste. Erkannte Nachrichten werden automatisch gelöscht; bei schweren Verstößen wird der Nutzer vorübergehend stummgeschaltet. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (sichere Plattform). <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Datenschutzrichtlinie</a>.</p>
+        <p><strong>🐞 Problem melden:</strong><br>
+        Wenn du ein Problem meldest, speichern wir Titel und Beschreibung, das betroffene Spiel und die Seite, deinen Anzeigenamen (falls eingeloggt), die Browser-Kennung (User-Agent) und den Zeitpunkt. Deine IP-Adresse speichern wir <strong>nicht</strong>, nur einen täglich wechselnden, nicht rückverfolgbaren Hash, um Spam zu begrenzen. Nur Administratoren können die Meldungen sehen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Fehler beheben).</p>
+        <p><strong>Cloudflare Turnstile (Bot-Schutz):</strong><br>
+        Bei der Registrierung setzen wir Cloudflare Turnstile ein, um automatische Massen-Registrierungen zu verhindern. Dabei werden technische Daten (IP-Adresse, Browser-Informationen, Interaktionsmuster) an Cloudflare Inc., USA übermittelt (EU-US Data Privacy Framework). Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+        <p><strong>Besucher-Statistik (nur mit Einwilligung):</strong><br>
+        Nur wenn du „Alle akzeptieren“ bzw. „Statistik erlauben“ wählst, erfassen wir beim Seitenaufruf: aufgerufene Seite, Herkunftsseite, Browser-Informationen und eine gehashte IP-Adresse (nicht rückverfolgbar). Für den ungefähren Standort (Land, Region, Stadt, ungefähre Koordinaten) wird deine IP-Adresse an den Dienst ip-api.com übermittelt; die IP-Adresse selbst speichern wir nicht. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO. Du kannst die Einwilligung jederzeit unten widerrufen.</p>
+
+        <h3>6. Speicherdauer</h3>
+        <p>Login-Sitzung: bis zum Logout. Lokaler Speicher: bis du ihn löschst (Favoriten/Statistik: bis zum Logout). Profildaten, Highscores, Bewertungen, Favoriten und Statistik im Konto: bis zur Kontolöschung (10 Tage nach dem Löschauftrag). Lobby-Chat: bis zur Löschung. Raum-Chat und Spielräume: werden mit dem Raum gelöscht. Freundschaften: bis zur Entfernung. Problem-Meldungen: bis sie bearbeitet sind und nicht mehr gebraucht werden. Besucherdaten: max. 90 Tage. Turnstile-Daten: werden von Cloudflare nach kurzer Zeit gelöscht.</p>
+
+        <h3>7. Kinder</h3>
+        <p>ZockZone wird auch von Kindern genutzt. Wenn du unter 16 Jahre alt bist, frag bitte deine Eltern, bevor du ein Konto erstellst. Zum Spielen brauchst du kein Konto.</p>
+
+        <h3>8. Deine Rechte (DSGVO)</h3>
+        <p>Du hast das Recht auf <strong>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit</strong> und <strong>Widerspruch</strong>. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Dein Konto kannst du jederzeit selbst im Profil löschen. Für alles andere schreib an: dembrovszky@gmail.com</p>
+
+        <h3>9. Einwilligung verwalten</h3>
+        <p class="ds-consent-state" data-consent-state></p>
         <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
           <button class="cookie-btn-all" onclick="zzAcceptAll(); zzCloseDatenschutz();">Statistik erlauben</button>
           <button class="cookie-btn-ess" onclick="zzAcceptEssential(); zzCloseDatenschutz();">Nur notwendige</button>
@@ -460,45 +489,74 @@
 
       <!-- ENGLISH -->
       <div data-lang="en" style="display:none">
+        <p class="ds-stand">Last updated: 29 Nov 2026</p>
         <h3>1. Controller</h3>
         <p>ZockZone, operated by Csurlee · Contact: dembrovszky@gmail.com</p>
 
-        <h3>2. Data we collect</h3>
-
-        <p><strong>Necessary cookies / Local storage:</strong><br>
-        For login purposes, we store your session data in your browser's local storage (localStorage). We also store your chat notification sound preference locally. This is technically necessary and does not require your consent. Legal basis: Art. 6(1)(b) GDPR.</p>
-
-        <p><strong>Profile data (upon registration):</strong><br>
-        Your email address, display name, chosen avatar, high scores, and the timestamp of your last activity (used for online status in the friends system) are stored in our database. You can delete your account at any time. Legal basis: Art. 6(1)(b) GDPR.</p>
-
-        <p><strong>Lobby chat &amp; private room chat:</strong><br>
-        Messages in the public lobby chat and the private room chat (between two players) are stored with username, avatar, and timestamp. Chat messages can be viewed and deleted by moderators and administrators. Private room messages are automatically deleted when the room is closed. Legal basis: Art. 6(1)(b) GDPR.</p>
-
-        <p><strong>Friends system:</strong><br>
-        When you send or accept a friend request, the connection between both user IDs is stored in our database. You can remove friendships at any time. Legal basis: Art. 6(1)(b) GDPR.</p>
-
-        <p><strong>Online game rooms:</strong><br>
-        When creating or joining an online game room, your name, avatar, and user ID are temporarily stored in the room record. This data is deleted when the room is closed. Legal basis: Art. 6(1)(b) GDPR.</p>
-
-        <p><strong>Chat moderation bot (AI):</strong><br>
-        Every chat message is automatically reviewed by our moderation bot. Message text is transmitted to the OpenAI Moderation API (OpenAI, LLC, San Francisco, USA) to detect inappropriate content. OpenAI processes this text solely for content moderation; no permanent storage or training takes place. The bot also checks messages locally against a list of prohibited words. Flagged messages are automatically deleted; for serious violations, the user is temporarily muted. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in maintaining a safe platform). Further information: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a>.</p>
-
-        <p><strong>Analytics cookies (with consent only):</strong><br>
-        With your consent, we collect anonymised visitor data: page view, hashed IP address (not traceable back to you), approximate location (country/city), and browser information. Legal basis: Art. 6(1)(a) GDPR.</p>
-
-        <p><strong>Cloudflare Turnstile (CAPTCHA / Bot protection):</strong><br>
-        During registration, we use Cloudflare Turnstile to prevent automated mass registrations. Technical data (IP address, browser information, interaction patterns) is transmitted to Cloudflare Inc., USA. Data transfers are based on the EU–US Data Privacy Framework. Legal basis: Art. 6(1)(f) GDPR. Further information: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</p>
-
+        <h3>2. Hosting &amp; servers</h3>
+        <p><strong>Own server:</strong><br>
+        ZockZone and its database (Supabase, self-hosted) run on our own server. When you open the site, the web server processes technically necessary data (IP address, time, requested page, browser identifier) to deliver the site and protect it against attacks. Legal basis: Art. 6(1)(f) GDPR.</p>
+        <p><strong>Cloudflare (network &amp; protection):</strong><br>
+        All requests pass through the network of Cloudflare Inc., USA, which makes the site faster and safer. Cloudflare processes your IP address and technical connection data. Transfers are based on the EU–US Data Privacy Framework. Legal basis: Art. 6(1)(f) GDPR. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</p>
+        <p><strong>External code library (esm.sh):</strong><br>
+        We load the program code for login, chat and online games (supabase-js) from the esm.sh service. Your IP address is transmitted to esm.sh in this process. Legal basis: Art. 6(1)(f) GDPR.</p>
         <p><strong>Google Fonts:</strong><br>
-        This website loads fonts from Google Fonts (fonts.googleapis.com). Your IP address is transmitted to Google in this process. Further information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+        This website loads fonts from Google Fonts (fonts.googleapis.com, fonts.gstatic.com). Your IP address is transmitted to Google in this process. Legal basis: Art. 6(1)(f) GDPR. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
-        <h3>3. Retention periods</h3>
-        <p>Session data: until logout. Profile data: until account deletion. Lobby chat messages: indefinitely, unless deleted. Room chat messages: automatically deleted when the room closes. Friendships: until manually removed. Visitor data: max. 90 days. Turnstile data: automatically deleted by Cloudflare after a short period.</p>
+        <h3>3. Storage in your browser (cookies / localStorage)</h3>
+        <p>We use <strong>no advertising or tracking cookies</strong>. In your browser's local storage (localStorage) we only keep what the game features need:</p>
+        <ul class="ds-list">
+          <li><code>sb-…-auth-token</code> – your login session (only when logged in)</li>
+          <li><code>zz_consent</code> – your choice in the cookie notice</li>
+          <li><code>zz_lang</code> – language (German/English)</li>
+          <li><code>zz_music</code> – background music on/off</li>
+          <li><code>zzChatSound</code> – chat notification sound on/off</li>
+          <li><code>zz_favs</code> – your ⭐ favourites</li>
+          <li><code>zz_stats</code> – game statistics for 🏅 badges and 🔥 streaks: which games you started and how often, on which days, whether you played in the morning/at noon/in the evening, which games you rated, streak freezes</li>
+          <li><code>zz_badges_seen</code> – which badges have already been shown to you</li>
+        </ul>
+        <p>This data stays on your device and is <strong>not</strong> shared with anyone. Favourites and statistics are removed from the device when you log out. You can delete everything at any time in your browser settings ("clear site data"). Legal basis: Section 25(2) no. 2 TDDDG (strictly necessary for the features you use) and Art. 6(1)(b) GDPR.</p>
+        <p>During registration, <strong>Cloudflare Turnstile</strong> (bot protection) uses its own technical data, see section 5.</p>
 
-        <h3>4. Your rights (GDPR)</h3>
-        <p>You have the right to <strong>access, rectification, erasure, restriction of processing</strong>, and <strong>data portability</strong>. You may withdraw your consent to analytics at any time. To exercise your rights, contact: dembrovszky@gmail.com</p>
+        <h3>4. If you have an account</h3>
+        <p><strong>Profile data:</strong><br>
+        Your email address, display name, chosen avatar and the time of your last activity (for online status in the friends system) are stored in our database. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Favourites, badges &amp; streak:</strong><br>
+        So that they are available on your other devices too, we also store your favourites and the game statistics from section 3 (<code>zz_favs</code>, <code>zz_stats</code>) in your account. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>High scores &amp; leaderboard:</strong><br>
+        Your best scores are stored with your display name and shown on the public leaderboard. You can hide your name from the leaderboard in your profile. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Ratings:</strong><br>
+        When you rate a game with stars, we store the rating with your user ID. Only the average is shown publicly. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Lobby chat &amp; private room chat:</strong><br>
+        Messages in the public lobby chat and the private room chat (between two players) are stored with username, avatar and timestamp. Moderators and administrators can view and delete chat messages. Private room messages are deleted automatically when the room is closed. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Friends system:</strong><br>
+        When you send or accept a friend request, the connection between both user IDs is stored. You can remove friendships at any time. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Online game rooms:</strong><br>
+        When you create or join an online game room, your name, avatar and user ID are stored in the room temporarily and deleted when the room is closed. Legal basis: Art. 6(1)(b) GDPR.</p>
+        <p><strong>Emails (Resend):</strong><br>
+        We send confirmation, password and information emails via the Resend service (Resend Inc., USA). Your email address is transmitted to Resend for this. Legal basis: Art. 6(1)(b) GDPR. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend Privacy Policy</a>.</p>
 
-        <h3>5. Manage consent</h3>
+        <h3>5. Other features</h3>
+        <p><strong>Chat moderation bot (AI):</strong><br>
+        Every chat message is checked automatically by our moderation bot. Message text is transmitted to the OpenAI Moderation API (OpenAI, LLC, San Francisco, USA) to detect inappropriate content. The bot also checks a local word list. Flagged messages are deleted automatically; for serious violations the user is muted temporarily. Legal basis: Art. 6(1)(f) GDPR (safe platform). <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a>.</p>
+        <p><strong>🐞 Report a problem:</strong><br>
+        When you report a problem, we store the title and description, the affected game and page, your display name (if logged in), your browser identifier (user agent) and the time. We do <strong>not</strong> store your IP address, only a daily changing, untraceable hash to limit spam. Only administrators can see reports. Legal basis: Art. 6(1)(f) GDPR (fixing bugs).</p>
+        <p><strong>Cloudflare Turnstile (bot protection):</strong><br>
+        During registration we use Cloudflare Turnstile to prevent automated mass registrations. Technical data (IP address, browser information, interaction patterns) is transmitted to Cloudflare Inc., USA (EU–US Data Privacy Framework). Legal basis: Art. 6(1)(f) GDPR.</p>
+        <p><strong>Visitor statistics (with consent only):</strong><br>
+        Only if you choose "Accept all" or "Allow analytics" do we record on page view: the page, the referring page, browser information and a hashed IP address (not traceable). To determine your approximate location (country, region, city, approximate coordinates), your IP address is sent to the ip-api.com service; we do not store the IP address itself. Legal basis: Art. 6(1)(a) GDPR. You can withdraw consent at any time below.</p>
+
+        <h3>6. Retention periods</h3>
+        <p>Login session: until logout. Local storage: until you delete it (favourites/statistics: until logout). Profile data, high scores, ratings, favourites and statistics in your account: until account deletion (10 days after the deletion request). Lobby chat: until deleted. Room chat and game rooms: deleted with the room. Friendships: until removed. Problem reports: until they have been handled and are no longer needed. Visitor data: max. 90 days. Turnstile data: deleted by Cloudflare after a short time.</p>
+
+        <h3>7. Children</h3>
+        <p>ZockZone is also used by children. If you are under 16, please ask your parents before creating an account. You do not need an account to play.</p>
+
+        <h3>8. Your rights (GDPR)</h3>
+        <p>You have the right of <strong>access, rectification, erasure, restriction of processing, data portability</strong> and <strong>objection</strong>. You can withdraw consent at any time with effect for the future. You can also lodge a complaint with a data protection supervisory authority. You can delete your account yourself at any time in your profile. For anything else, write to: dembrovszky@gmail.com</p>
+
+        <h3>9. Manage consent</h3>
+        <p class="ds-consent-state" data-consent-state></p>
         <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
           <button class="cookie-btn-all" onclick="zzAcceptAll(); zzCloseDatenschutz();">Allow analytics</button>
           <button class="cookie-btn-ess" onclick="zzAcceptEssential(); zzCloseDatenschutz();">Essential only</button>
@@ -632,14 +690,14 @@
 </div>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script type="module" src="js/i18n.js?v=20261122o"></script>
-<script type="module" src="js/consent.js?v=20260906p"></script>
-<script type="module" src="js/auth.js?v=20261129d"></script>
-<script type="module" src="js/core.js?v=20261129d"></script>
-<script type="module" src="js/streak.js?v=20261129d"></script>
-<script type="module" src="js/chat.js?v=20261123j"></script>
-<script type="module" src="js/online.js?v=20261123j"></script>
+<script type="module" src="js/i18n.js?v=20261129e"></script>
+<script type="module" src="js/consent.js?v=20261129e"></script>
+<script type="module" src="js/auth.js?v=20261129e"></script>
+<script type="module" src="js/core.js?v=20261129e"></script>
+<script type="module" src="js/streak.js?v=20261129e"></script>
+<script type="module" src="js/chat.js?v=20261129e"></script>
+<script type="module" src="js/online.js?v=20261129e"></script>
 <script type="module" src="js/music.js?v=20261122r"></script>
-<script type="module" src="js/report.js?v=20261129c"></script>
+<script type="module" src="js/report.js?v=20261129e"></script>
 </body>
 </html>

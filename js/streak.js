@@ -1,7 +1,7 @@
 // ===== 🔥 SERIE – wie bei Duolingo =====
 // Jeden Tag mindestens ein Spiel spielen → die Serie wächst. Einen Tag vergessen → Serie weg (außer du hast einen Freeze 🧊).
 // Die Zahlen kommen aus badges.js (window.zzStreakInfo). Hier ist nur die Anzeige.
-import { getLang } from './i18n.js?v=20261122o';
+import { getLang } from './i18n.js?v=20261129e';
 
 const L = (de, en) => getLang() === 'en' ? en : de;
 const DAYS = () => getLang() === 'en' ? ['Mo','Tu','We','Th','Fr','Sa','Su'] : ['Mo','Di','Mi','Do','Fr','Sa','So'];

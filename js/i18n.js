@@ -117,9 +117,9 @@ const TRANSLATIONS = {
     'ranking.player': 'Spieler',
     'ranking.games': (n) => `${n} ${n !== 1 ? 'Spiele' : 'Spiel'} auf der Bestenliste`,
 
-    'cookie.title': '🍪 Diese Website verwendet Cookies',
-    'cookie.text': 'Wir nutzen notwendige Cookies für den Login, Cloudflare Turnstile (Bot-Schutz bei Registrierung) sowie optionale Statistik-Cookies. Du kannst frei wählen.',
-    'cookie.btn.all': 'Alle akzeptieren',
+    'cookie.title': '🍪 Cookies & Speicher',
+    'cookie.text': 'Wir setzen keine Werbe-Cookies. Im Browser speichern wir nur, was ZockZone braucht: Login, Sprache, Musik, ⭐ Favoriten, 🏅 Abzeichen und 🔥 Serie. Optional kannst du eine anonyme Besucher-Statistik erlauben. Chat-Nachrichten werden zur Moderation an OpenAI übermittelt, bei der Registrierung schützt Cloudflare Turnstile vor Bots.',
+    'cookie.btn.all': 'Statistik erlauben',
     'cookie.btn.essential': 'Nur notwendige',
     'cookie.btn.info': 'Datenschutz',
 
@@ -363,9 +363,9 @@ const TRANSLATIONS = {
     'ranking.player': 'Player',
     'ranking.games': (n) => `${n} ${n !== 1 ? 'games' : 'game'} on the leaderboard`,
 
-    'cookie.title': '🍪 This website uses cookies',
-    'cookie.text': 'We use necessary cookies for login, Cloudflare Turnstile (bot protection at registration) and optional analytics cookies. You can choose freely.',
-    'cookie.btn.all': 'Accept all',
+    'cookie.title': '🍪 Cookies & storage',
+    'cookie.text': 'We use no advertising cookies. In your browser we only store what ZockZone needs: login, language, music, ⭐ favourites, 🏅 badges and 🔥 streak. Optionally you can allow anonymous visitor statistics. Chat messages are sent to OpenAI for moderation; Cloudflare Turnstile protects registration from bots.',
+    'cookie.btn.all': 'Allow statistics',
     'cookie.btn.essential': 'Essential only',
     'cookie.btn.info': 'Privacy policy',
 
