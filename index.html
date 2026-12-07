@@ -35,7 +35,7 @@
     "@type": "ItemList",
     "name": "Kostenlose Browsergames auf ZockZone",
     "url": "https://zockzone.hackthelab.uk/",
-    "numberOfItems": 101,
+    "numberOfItems": 111,
     "itemListElement": [
       {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"2048 Fusion","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","ratingCount":"980"}}},
       {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Air Hockey","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","ratingCount":"640"}}},
@@ -97,6 +97,16 @@
       {"@type":"ListItem","position":99,"item":{"@type":"SoftwareApplication","name":"Super-Tic-Tac-Toe","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
       {"@type":"ListItem","position":100,"item":{"@type":"SoftwareApplication","name":"Zahlen-Pyramide","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
       {"@type":"ListItem","position":101,"item":{"@type":"SoftwareApplication","name":"Brückenbauer","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":102,"item":{"@type":"SoftwareApplication","name":"Flaggen-Quiz","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":103,"item":{"@type":"SoftwareApplication","name":"Solitär","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":104,"item":{"@type":"SoftwareApplication","name":"Bauernschach","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":105,"item":{"@type":"SoftwareApplication","name":"Pilzsammler","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":106,"item":{"@type":"SoftwareApplication","name":"Schwimmrennen","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":107,"item":{"@type":"SoftwareApplication","name":"Schneeballschlacht","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":108,"item":{"@type":"SoftwareApplication","name":"Geschenke-Schlitten","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":109,"item":{"@type":"SoftwareApplication","name":"Such das Andere","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":110,"item":{"@type":"SoftwareApplication","name":"Höhlenflieger","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
+      {"@type":"ListItem","position":111,"item":{"@type":"SoftwareApplication","name":"Kistenschieber","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
       {"@type":"ListItem","position":82,"item":{"@type":"SoftwareApplication","name":"Flipper","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
       {"@type":"ListItem","position":83,"item":{"@type":"SoftwareApplication","name":"Enten-Überquerung","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
       {"@type":"ListItem","position":84,"item":{"@type":"SoftwareApplication","name":"Schatzsuche","applicationCategory":"GameApplication","operatingSystem":"Web Browser","url":"https://zockzone.hackthelab.uk/"}},
@@ -450,6 +460,7 @@
           <li><code>zz_clock_tz</code> – welches Land die 🕒 Uhr in der Kopfleiste anzeigt</li>
           <li><code>zz_diff</code> – gewählte Schwierigkeit (Einfach/Mittel/Schwer)</li>
           <li><code>zz_bridge</code> – bis zu welchem Level du im 🌉 Brückenbauer gekommen bist</li>
+          <li><code>zz_boxpush</code> – bis zu welchem Level du im 📦 Kistenschieber gekommen bist</li>
         </ul>
         <p>Diese Daten bleiben auf deinem Gerät und werden <strong>nicht</strong> an andere weitergegeben. Beim Ausloggen werden Favoriten und Statistik auf dem Gerät gelöscht. Du kannst alles jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (für die von dir genutzten Funktionen unbedingt erforderlich) bzw. Art. 6 Abs. 1 lit. b DSGVO.</p>
         <p>Bei der Registrierung setzt <strong>Cloudflare Turnstile</strong> (Bot-Schutz) eigene technische Daten ein, siehe Abschnitt 5.</p>
@@ -529,6 +540,7 @@
           <li><code>zz_clock_tz</code> – which country the 🕒 clock in the header shows</li>
           <li><code>zz_diff</code> – chosen difficulty (easy/medium/hard)</li>
           <li><code>zz_bridge</code> – how far you got in 🌉 Bridge Builder</li>
+          <li><code>zz_boxpush</code> – how far you got in 📦 Box Pusher</li>
         </ul>
         <p>This data stays on your device and is <strong>not</strong> shared with anyone. Favourites and statistics are removed from the device when you log out. You can delete everything at any time in your browser settings ("clear site data"). Legal basis: Section 25(2) no. 2 TDDDG (strictly necessary for the features you use) and Art. 6(1)(b) GDPR.</p>
         <p>During registration, <strong>Cloudflare Turnstile</strong> (bot protection) uses its own technical data, see section 5.</p>
@@ -708,7 +720,7 @@
 <script type="module" src="js/i18n.js?v=20261129e"></script>
 <script type="module" src="js/consent.js?v=20261129e"></script>
 <script type="module" src="js/auth.js?v=20261129e"></script>
-<script type="module" src="js/core.js?v=20261129g"></script>
+<script type="module" src="js/core.js?v=20261207a"></script>
 <script type="module" src="js/streak.js?v=20261129e"></script>
 <script type="module" src="js/chat.js?v=20261129f"></script>
 <script type="module" src="js/online.js?v=20261129f"></script>
