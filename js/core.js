@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import { t, getLang } from './i18n.js?v=20261129e';
-import { GAMES } from './games-list.js?v=20261207a';
+import { GAMES } from './games-list.js?v=20261207b';
 import { makeHD } from './hd.js?v=20261122r';
 import { getDiff, setDiff } from './diff.js';
 import { countGame, mergeAccountStats, checkBadges } from './badges.js?v=20261129e';
@@ -123,7 +123,7 @@ window.addEventListener('zz:auth-changed', () => { mergeAccountFavs(); mergeAcco
 
 // ============ 🎚️ SCHWIERIGKEIT ============
 // Spiele ohne Stufen (reines Glück oder 2 Spieler an einem Gerät): da wird der Schalter ausgeblendet
-const NO_DIFF = new Set(['boxpush', 'blackjack', 'clicker', 'connect4', 'checkers', 'dice', 'muehle', 'pumpdare', 'quiz', 'reaction', 'rps', 'scale', 'nim', 'paintnumbers', 'parking', 'quickdraw', 'reversi', 'tanks', 'ttt', 'ultimatettt', 'snakesladders', 'tugofwar', 'slots']);
+const NO_DIFF = new Set(['boxpush', 'robotcode', 'blackjack', 'clicker', 'connect4', 'checkers', 'dice', 'muehle', 'pumpdare', 'quiz', 'reaction', 'rps', 'scale', 'nim', 'paintnumbers', 'parking', 'quickdraw', 'reversi', 'tanks', 'ttt', 'ultimatettt', 'snakesladders', 'tugofwar', 'slots']);
 function renderDiffBar(id){
   const bar = document.getElementById('diffBar'); if(!bar) return;
   if(NO_DIFF.has(id)){ bar.hidden = true; return; }
@@ -194,6 +194,16 @@ window.addEventListener('zz:lang-changed', () => renderGrid());
 
 function thumbBg(id){
   const map = {
+    penalty:'linear-gradient(135deg,#16A34A,#F8FAFC)',
+    archery:'linear-gradient(135deg,#7DD3FC,#EF4444)',
+    bakery:'linear-gradient(135deg,#D97706,#F9A8D4)',
+    butterfly:'linear-gradient(135deg,#BAE6FD,#F472B6)',
+    halma:'linear-gradient(135deg,#3B82F6,#EF4444)',
+    curling:'linear-gradient(135deg,#E0F2FE,#3B82F6)',
+    robotcode:'linear-gradient(135deg,#7C3AED,#C7D2FE)',
+    shellgame:'linear-gradient(135deg,#7F1D1D,#2563EB)',
+    sumo:'linear-gradient(135deg,#D6B98C,#44403C)',
+    watersort:'linear-gradient(135deg,#A855F7,#14B8A6)',
     flagquiz:'linear-gradient(135deg,#DC2626,#FACC15)',
     solitaire:'linear-gradient(135deg,#14532D,#DC2626)',
     pawnchess:'linear-gradient(135deg,#B58863,#1F2937)',
@@ -445,6 +455,16 @@ const builders = {
   towerdefense: './games/towerdefense.js?v=20261129f',
   bowling: './games/bowling.js?v=20261129f',
   bridge: './games/bridge.js?v=20261129g',
+  penalty: './games/penalty.js?v=20261207b',
+  archery: './games/archery.js?v=20261207b',
+  bakery: './games/bakery.js?v=20261207b',
+  butterfly: './games/butterfly.js?v=20261207b',
+  halma: './games/halma.js?v=20261207b',
+  curling: './games/curling.js?v=20261207b',
+  robotcode: './games/robotcode.js?v=20261207b',
+  shellgame: './games/shellgame.js?v=20261207b',
+  sumo: './games/sumo.js?v=20261207b',
+  watersort: './games/watersort.js?v=20261207b',
   flagquiz: './games/flagquiz.js?v=20261207a',
   solitaire: './games/solitaire.js?v=20261207a',
   pawnchess: './games/pawnchess.js?v=20261207a',
